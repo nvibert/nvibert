@@ -26,10 +26,16 @@ function assertEntries(name, entries, required) {
   assert.equal(new Set(urls).size, urls.length, `${name} has no duplicate URLs`);
 }
 
-test('featured work cards are complete and use a known kind', () => {
+test('featured work cards are complete, use a known kind and fill the grid', () => {
   assertEntries('featured', highlights.featured, ['kind', 'title', 'meta', 'url']);
   for (const item of highlights.featured) assert.ok(KINDS[item.kind], `unknown kind "${item.kind}"`);
-  assert.equal(highlights.featured.length, 6, 'the dashboard has room for six cards');
+  const { rows, mobileRows } = config.featured;
+  assert.equal(rows % 3, 0, 'the desktop grid has three columns, so show a multiple of three cards');
+  assert.ok(highlights.featured.length >= rows, `at least ${rows} cards are listed`);
+  assert.ok(mobileRows <= rows);
+  for (const item of highlights.featured) {
+    for (const placeholder of item.meta.match(/\{\w+\}/g) ?? []) assert.equal(placeholder, '{weekly}', `unknown placeholder ${placeholder} in "${item.meta}"`);
+  }
 });
 
 test('pieces published elsewhere are complete and use a known kind', () => {
@@ -46,10 +52,18 @@ test('events, labs, videos and webinars are complete', () => {
   }
   assertEntries('labs', highlights.labs, ['date', 'title', 'detail', 'url']);
   assertEntries('videos', highlights.videos, ['date', 'title', 'channel', 'url']);
+  const episodes = highlights.videos.filter(video => video.weekly !== undefined).map(video => video.weekly);
+  for (const episode of episodes) assert.ok(Number.isInteger(episode) && episode > 0, `weekly must be a positive episode number, got ${episode}`);
+  assert.equal(new Set(episodes).size, episodes.length, 'two videos cannot both be the same Cilium Weekly episode');
   assertEntries('webinars', highlights.webinars, ['date', 'title', 'url']);
   assertEntries('awards', highlights.awards, ['date', 'title', 'detail']);
   assertEntries('courses', highlights.courses, ['title', 'detail', 'url']);
   assertEntries('books', highlights.books, ['title', 'detail', 'url']);
+});
+
+test('the weekly source and the broken-link list are well formed', () => {
+  assert.match(config.weekly.repo, /^[\w.-]+\/[\w.-]+$/, 'weekly.repo looks like owner/name');
+  for (const episode of config.weekly.brokenLinks ?? []) assert.ok(Number.isInteger(episode) && episode > 0, `brokenLinks entry ${episode}`);
 });
 
 test('credential chips only use icons that exist, and tiles only use known sources', () => {
@@ -59,7 +73,7 @@ test('credential chips only use icons that exist, and tiles only use known sourc
   }
   for (const topic of config.topics) if (topic.icon) assert.ok(hasGlyph(topic.icon), `unknown icon "${topic.icon}"`);
   for (const tile of config.tiles) {
-    assert.ok(tile.value || ['articles', 'mergedPullRequests', 'labs'].includes(tile.source), `tile "${tile.label}" needs a value or a known source`);
+    assert.ok(tile.value || ['articles', 'mergedPullRequests', 'labs', 'videos'].includes(tile.source), `tile "${tile.label}" needs a value or a known source`);
     if (tile.icon) assert.ok(hasGlyph(tile.icon), `unknown icon "${tile.icon}"`);
   }
 });

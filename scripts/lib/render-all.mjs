@@ -12,13 +12,14 @@ export const DASHBOARDS = [
 ];
 
 export async function loadModel({ asOf = new Date() } = {}) {
-  const [config, highlights, snapshot, isovalent] = await Promise.all([
+  const [config, highlights, snapshot, isovalent, weekly] = await Promise.all([
     readYaml('config/profile.yml'),
     readYaml('data/highlights.yml'),
     readJson('data/snapshot.json'),
     readJson('data/isovalent.json'),
+    readJson('data/weekly.json', { repo: '', episodes: [] }),
   ]);
-  return buildModel({ config, highlights, snapshot, isovalent, asOf });
+  return buildModel({ config, highlights, snapshot, isovalent, weekly, asOf });
 }
 
 /** Rebuilds every generated file. Returns the list of files that changed. Nothing is written if any dashboard fails validation. */

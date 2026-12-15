@@ -45,4 +45,5 @@ export const KINDS = {
   podcast: { label: 'PODCAST', color: 'green', ink: 'greenInk', icon: 'mic' },
   talk: { label: 'TALK', color: 'blue', ink: 'blueInk', icon: 'presentation' },
   video: { label: 'VIDEO', color: 'blue', ink: 'blueInk', icon: 'video' },
+  series: { label: 'VIDEO SERIES', color: 'blue', ink: 'blueInk', icon: 'video' },
 };

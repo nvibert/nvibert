@@ -14,6 +14,12 @@ const link = (title, url) => (url ? `[${md(title)}](${safeUrl(url)})` : md(title
 /** "Oct 2024 · [Title](url) · The New Stack · article". */
 const elsewhereLine = entry => `- ${formatMonth(entry.date)} · ${link(entry.title, entry.url)} · ${md(entry.outlet)} · ${(KINDS[entry.kind]?.label ?? entry.kind).toLowerCase()}`;
 
+/** "#27 · Jul 2023 · [BIG TCP for IPv4](url) · CNI · also on YouTube". */
+const weeklyLine = entry => {
+  const youtube = entry.youtube ? ` · also on [YouTube](${safeUrl(entry.youtube)})` : '';
+  return `- #${entry.episode} · ${formatMonth(entry.date)} · ${link(entry.title, entry.url)} · ${md(entry.category)}${youtube}${entry.url ? '' : ' (link unavailable)'}`;
+};
+
 const coAuthors = (item, author) => {
   const others = item.authors.filter(name => name !== author);
   return others.length ? ` · with ${others.join(', ')}` : '';
@@ -93,6 +99,11 @@ export function textRegion(model) {
   lines.push(`${number(model.openSource.total)} merged pull requests in ${model.openSource.repos.length} public repositories, most of them in ${repos.map(r => `${r.repo} (${r.count})`).join(', ')}.`);
   lines.push(`${number(model.openSource.contributions.total)} GitHub contributions in the past year.`);
 
+  const weeklyRepo = model.videos.repo || 'nvibert/cilium-weekly';
+  const since = model.videos.weekly.length ? ` since ${formatMonth(model.videos.weekly.at(-1).date)}` : '';
+  lines.push('', '**Videos**', '');
+  lines.push(`${model.videos.total} videos, including ${model.videos.weekly.length} episodes of [Cilium Weekly](https://github.com/${weeklyRepo}), a short feature demo on LinkedIn${since}.`);
+
   lines.push('', '**Elsewhere**', '');
   for (const entry of model.elsewhere.shown) {
     lines.push(`- ${formatMonth(entry.date)} · ${link(entry.title, entry.url)} · ${md(entry.outlet)} · ${(KINDS[entry.kind]?.label ?? entry.kind).toLowerCase()}`);
@@ -120,7 +131,7 @@ function byYear(items) {
 export function renderPublications(model, author) {
   const { highlights, publications } = model;
   const real = publications.filter(item => !item.translation);
-  const intro = `Blog posts, briefs, reports, books and recent webinars are discovered automatically from [my Isovalent author page](https://isovalent.com/authors/nico-vibert/). Courses, labs, videos, articles and interviews on other sites come from [data/highlights.yml](./data/highlights.yml).`;
+  const intro = `Blog posts, briefs, reports, books and recent webinars are discovered automatically from [my Isovalent author page](https://isovalent.com/authors/nico-vibert/), and the Cilium Weekly episodes from [that series' own repository](https://github.com/nvibert/cilium-weekly). Courses, labs, other videos, articles and interviews on other sites come from [data/highlights.yml](./data/highlights.yml).`;
   const lines = [
     '# Publications',
     '',
@@ -169,8 +180,17 @@ export function renderPublications(model, author) {
   if (webinars.length) {
     lines.push('## Webinars and workshops', '', ...webinars.map(event => `- ${formatDate(event.date)} · ${link(event.title, event.url)}`), '');
   }
-  if (model.videos.length) {
-    lines.push(`## Videos (${model.videos.length})`, '', ...model.videos.map(video => `- ${formatDate(video.date)} · ${link(video.title, video.url)} · ${md(video.channel)}`), '');
+  const { weekly, other } = model.videos;
+  if (weekly.length) {
+    const first = formatMonth(weekly.at(-1).date);
+    lines.push(
+      `## Cilium Weekly (${weekly.length} episodes)`, '',
+      `A short video on a new Cilium feature, posted on LinkedIn since ${first}. The episode list lives in [${model.videos.repo}](https://github.com/${model.videos.repo}), and episodes I also published on YouTube link to both.`, '',
+    );
+    for (const [year, episodes] of byYear(weekly)) lines.push(`### ${year}`, '', ...episodes.map(weeklyLine), '');
+  }
+  if (other.length) {
+    lines.push(`## Other videos (${other.length})`, '', ...other.map(video => `- ${formatDate(video.date)} · ${link(video.title, video.url)} · ${md(video.channel)}`), '');
   }
   return `${lines.join('\n').trimEnd()}\n`;
 }

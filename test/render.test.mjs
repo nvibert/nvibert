@@ -10,12 +10,12 @@ import { DASHBOARDS, loadModel } from '../scripts/lib/render-all.mjs';
 import { readText, readYaml } from '../scripts/lib/store.mjs';
 import { escapeXml } from '../scripts/lib/svg-kit.mjs';
 import { assertValidSvg } from '../scripts/lib/validate.mjs';
-import { isovalent, snapshot } from './fixtures/data.mjs';
+import { isovalent, snapshot, weekly } from './fixtures/data.mjs';
 
 const ASOF = '2026-12-15';
 const config = await readYaml('config/profile.yml');
 const highlights = await readYaml('data/highlights.yml');
-const modelFrom = (data = isovalent) => buildModel({ config, highlights, snapshot, isovalent: data, asOf: ASOF });
+const modelFrom = (data = isovalent, episodes = weekly) => buildModel({ config, highlights, snapshot, isovalent: data, weekly: episodes, asOf: ASOF });
 const model = modelFrom();
 
 for (const { file, ...options } of DASHBOARDS) {
@@ -116,10 +116,42 @@ test('publications and achievements list what the data contains', () => {
     assert.ok(achievements.includes(`](${entry.url})`), `${entry.title} is linked on the achievements page`);
   }
   assert.match(publications, new RegExp(`## Hands-on labs \\(${highlights.labs.length}\\)`));
-  assert.match(publications, new RegExp(`## Videos \\(${highlights.videos.length}\\)`));
   assert.match(publications, /## Articles on other sites/);
   assert.match(publications, /## Interviews, podcasts and talks elsewhere/);
   for (const webinar of highlights.webinars) assert.ok(publications.includes(`](${webinar.url})`), `webinar ${webinar.title} is linked`);
+});
+
+test('Cilium Weekly is listed by episode, cross-referenced with the YouTube videos', () => {
+  const publications = renderPublications(model, model.author);
+  assert.match(publications, /## Cilium Weekly \(5 episodes\)/);
+  assert.ok(publications.includes('[nvibert/cilium-weekly](https://github.com/nvibert/cilium-weekly)'));
+
+  // Episode 27 has a YouTube video listed by hand, so it gets two links and is not repeated under "Other videos".
+  const episode27 = publications.split('\n').find(line => line.startsWith('- #27 '));
+  const youtube = highlights.videos.find(video => video.weekly === 27).url;
+  assert.ok(episode27.includes('(https://www.linkedin.com/posts/nicolasvibert_example-27)'));
+  assert.ok(episode27.includes(`also on [YouTube](${youtube})`));
+  const otherVideos = publications.split('\n## Other videos')[1];
+  assert.ok(!otherVideos.includes(youtube), 'a video that is also an episode is not listed twice');
+
+  // Everything else listed by hand still appears under "Other videos", and the count adds up.
+  const mappedAndKnown = highlights.videos.filter(video => video.weekly && weekly.episodes.some(entry => entry.episode === video.weekly));
+  const others = highlights.videos.filter(video => !mappedAndKnown.includes(video));
+  assert.match(publications, new RegExp(`## Other videos \\(${others.length}\\)`));
+  for (const video of others) assert.ok(otherVideos.includes(`](${video.url})`), `video ${video.title} is linked`);
+  assert.equal(model.videos.total, weekly.episodes.length + others.length);
+
+  // Episode 19 is in the broken-link list, so it is shown without a link.
+  assert.ok(publications.split('\n').find(line => line.startsWith('- #19 ')).endsWith('(link unavailable)'));
+  assert.ok(!publications.includes('nicolasvibert_removed'));
+  // Awkward characters in an episode title are escaped.
+  assert.ok(publications.includes('Dual Stack & "quotes" \\<b\\>'));
+});
+
+test('the dashboard and the README mention the videos', () => {
+  assert.match(textRegion(model), new RegExp(`${model.videos.total} videos, including 5 episodes of \\[Cilium Weekly\\]`));
+  const featured = model.featured.find(card => card.kind === 'series');
+  assert.equal(featured.meta, '5 short feature demos on LinkedIn');
 });
 
 test('the README lists the featured pieces published elsewhere', () => {

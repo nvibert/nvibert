@@ -9,6 +9,7 @@ The picture at the top of the profile, the lists under it, [PUBLICATIONS.md](../
 | Merged open-source pull requests, contributions graph | The GitHub API (public data only) | Daily |
 | Blog posts, briefs, reports and books | [My author page on isovalent.com](https://isovalent.com/authors/nico-vibert/) (sitemap plus each page's author tags) | Daily |
 | Recent webinars and workshops | The same author page. Older ones are listed by hand in `data/highlights.yml` | Daily |
+| Cilium Weekly episodes | The episode table in the README of [nvibert/cilium-weekly](https://github.com/nvibert/cilium-weekly). Add an episode there and it appears here | Daily |
 | "Upcoming" versus "past" events | Today's date against the dates in `data/highlights.yml` and on isovalent.com | Daily |
 
 New content appears on its own: publish a post as its author on isovalent.com, and it shows up here the next morning.
@@ -23,7 +24,8 @@ Everything the sites can't tell the generator lives in [data/highlights.yml](../
 | `elsewhere` | Articles I wrote on other sites, interviews, podcasts, talks and videos hosted elsewhere. `kind` is `article`, `interview`, `podcast`, `talk` or `video`; add `featured: true` to put it on the dashboard | Dashboard ("Elsewhere"), README, publications page, achievements page. Entries with `kind: article` also count towards the articles tile and the publishing chart |
 | `events` | Conferences and panels, with `date`, optional `endDate`, `detail` and `badge` | "On stage" timeline, achievements page |
 | `labs` | Hands-on labs (they are not author-tagged on Isovalent's site). The number of entries feeds the "hands-on labs" tile | Publications page, tile |
-| `videos`, `webinars`, `courses`, `books`, `awards` | Self-explanatory | Publications and achievements pages |
+| `videos` | Other videos (YouTube and similar). Add `weekly: 27` to a video that is also episode 27 of Cilium Weekly: it then shows as that episode's second link instead of a separate entry | Publications page |
+| `webinars`, `courses`, `books`, `awards` | Self-explanatory | Publications and achievements pages |
 | `credentials` | The chips at the foot of the dashboard | Dashboard |
 
 Rules of thumb:
@@ -33,7 +35,7 @@ Rules of thumb:
 - Dates are `YYYY-MM-DD`. A conference with an `endDate` stays "upcoming" until its last day.
 - House style: British spelling, no em dashes, no hashtags.
 - `npm test` checks the file for typos (missing fields, unknown kinds, bad dates, duplicate or malformed links).
-- `config/profile.yml` controls the name, tagline, chips, the row of headline numbers, how many webinars appear on the timeline and how many "Elsewhere" cards are shown.
+- `config/profile.yml` controls the name, tagline, chips, the row of headline numbers, how many webinars appear on the timeline, how many "Elsewhere" and "Selected work" cards are shown, and the Cilium Weekly source (including `brokenLinks`, the episodes whose LinkedIn post has been removed).
 
 ## Working on it locally
 

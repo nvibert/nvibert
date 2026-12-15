@@ -13,12 +13,12 @@
 </a>
 <!-- profile:dashboard:end -->
 
-[Blog](https://nicovibert.com) · [LinkedIn](https://www.linkedin.com/in/nicolasvibert/) · [Isovalent author page](https://isovalent.com/authors/nico-vibert/) · [Publications](./PUBLICATIONS.md) · [Achievements](./ACHIEVEMENTS.md)
+[Blog](https://nicovibert.com) · [LinkedIn](https://www.linkedin.com/in/nicolasvibert/) · [Isovalent author page](https://isovalent.com/authors/nico-vibert/) · [Cilium Weekly](https://github.com/nvibert/cilium-weekly) · [Publications](./PUBLICATIONS.md) · [Achievements](./ACHIEVEMENTS.md)
 
 Hello, I'm Nico. I work at [Isovalent](https://isovalent.com) (part of Cisco), the company behind Cilium, where I help people get to grips with cloud-native networking, security and observability. Mostly that means hands-on labs, books, courses, talks and blog posts. Lately it also means agentic AI infrastructure, because the network turns out to matter there too.
 
 <!-- profile:latest:start -->
-**Selected work:** [Cilium: Up and Running](https://isovalent.com/books/cilium-up-and-running/) · [CKNE Study Guide](https://www.oreilly.com/library/view/certified-kubernetes-networking/0642572383350/) · [Cilium Essential Training](https://www.linkedin.com/learning/cilium-essential-training-hands-on-kubernetes-networking-with-ebpf-57337523) · [eBPF Essentials: Build and Run Your First eBPF Program](https://www.linkedin.com/learning/ebpf-essentials-build-and-run-your-first-ebpf-program) · [Connecting and Securing MCP Servers on Kubernetes](https://isovalent.com/labs/cilium-mcp/) · [An Introduction to Shirudo](https://isovalent.com/briefs/an-introduction-to-shirudo/)
+**Selected work:** [Cilium: Up and Running](https://isovalent.com/books/cilium-up-and-running/) · [CKNE Study Guide](https://www.oreilly.com/library/view/certified-kubernetes-networking/0642572383350/) · [Cilium Essential Training](https://www.linkedin.com/learning/cilium-essential-training-hands-on-kubernetes-networking-with-ebpf-57337523) · [Connecting and Securing MCP Servers on Kubernetes](https://isovalent.com/labs/cilium-mcp/) · [Cilium Weekly](https://github.com/nvibert/cilium-weekly) · [An Introduction to Shirudo](https://isovalent.com/briefs/an-introduction-to-shirudo/) · [eBPF Essentials: Build and Run Your First eBPF Program](https://www.linkedin.com/learning/ebpf-essentials-build-and-run-your-first-ebpf-program) · [State of Kubernetes Networking 2025 Report](https://isovalent.com/reports/state-of-kubernetes-networking-2025-report/) · [Kubernetes Networking and Cilium](https://isovalent.com/books/kubernetes-networking-and-cilium/)
 
 **Recently published**
 
@@ -63,6 +63,10 @@ Hello, I'm Nico. I work at [Isovalent](https://isovalent.com) (part of Cisco), t
 
 31 merged pull requests in 11 public repositories, most of them in cilium/cilium (14), kubernetes-sigs/gateway-api (5), lizrice/learning-ebpf (2), MicrosoftDocs/azure-docs (2), SystemsApproach/tcpcc (2).
 492 GitHub contributions in the past year.
+
+**Videos**
+
+68 videos, including 61 episodes of [Cilium Weekly](https://github.com/nvibert/cilium-weekly), a short feature demo on LinkedIn since Aug 2022.
 
 **Elsewhere**
 

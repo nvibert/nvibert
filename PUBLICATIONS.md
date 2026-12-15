@@ -2,7 +2,7 @@
 
 Everything I have written, published or built, kept up to date by a [workflow](./.github/workflows/update-profile.yml). Last data refresh: 15 Dec 2026.
 
-Blog posts, briefs, reports, books and recent webinars are discovered automatically from [my Isovalent author page](https://isovalent.com/authors/nico-vibert/). Courses, labs, videos, articles and interviews on other sites come from [data/highlights.yml](./data/highlights.yml).
+Blog posts, briefs, reports, books and recent webinars are discovered automatically from [my Isovalent author page](https://isovalent.com/authors/nico-vibert/), and the Cilium Weekly episodes from [that series' own repository](https://github.com/nvibert/cilium-weekly). Courses, labs, other videos, articles and interviews on other sites come from [data/highlights.yml](./data/highlights.yml).
 
 ## Books
 
@@ -144,24 +144,89 @@ Blog posts, briefs, reports, books and recent webinars are discovered automatica
 - 10 Dec 2024 · [What’s new with Cilium and Isovalent Enterprise for Cilium 1.16!](https://isovalent.com/events/2024-12-10-cilium-116-release/)
 - 23 May 2024 · [What’s new with Isovalent Enterprise for Cilium 1.15](https://isovalent.com/events/2024-05-23-cilium-115-webinar/)
 
-## Videos (19)
+## Cilium Weekly (61 episodes)
+
+A short video on a new Cilium feature, posted on LinkedIn since Aug 2022. The episode list lives in [nvibert/cilium-weekly](https://github.com/nvibert/cilium-weekly), and episodes I also published on YouTube link to both.
+
+### 2025
+
+- #61 · Aug 2025 · [Cilium 1.18 Highlights (Guest spot by @saintdle)](https://www.linkedin.com/posts/saintdle_a-little-bit-of-fun-recording-cilium-weekly-activity-7361667832218034178-6YnQ) · CNI
+- #60 · Aug 2025 · [Encrypted Overlay](https://www.linkedin.com/posts/nicolasvibert_in-this-weeks-cilium-weekly-i-cover-a-new-activity-7358844639589588993-QBHB) · Security
+- #59 · May 2025 · [Calico -\> Cilium Converter Tool](https://www.linkedin.com/posts/nicolasvibert_one-of-the-biggest-blockers-for-users-migrating-activity-7330570094021939200-eDwU) · Network Policy
+- #58 · May 2025 · [Route Aggregation](https://www.linkedin.com/posts/nicolasvibert_in-this-weeks-cilium-weekly-i-cover-a-new-activity-7326247333338181632-SOrM) · BGP & External Networking
+- #57 · Mar 2025 · [Auto Route Injection and Native Routing](https://www.linkedin.com/posts/nicolasvibert_this-weeks-cilium-weekly-focuses-on-a-nice-activity-7310255927645949953-PG16) · CNI
+- #56 · Mar 2025 · [Ingress Bandwidth Manager](https://www.linkedin.com/posts/nicolasvibert_in-todays-cilium-weekly-i-look-at-an-upcoming-activity-7303368997553487872-50nB) · CNI
+- #55 · Mar 2025 · [VXLAN Encapsulation](https://www.linkedin.com/posts/nicolasvibert_in-todays-cilium-weekly-i-wanted-to-explain-activity-7302621357547171840-BVj8) · CNI
+- #54 · Feb 2025 · [An Introduction to Cilium](https://www.ciscolive.com/on-demand/on-demand-library.html?zid=global&search=BRKCLD-2696#/session/1740098278606001dYa6) · General Introduction
+- #53 · Feb 2025 · [IPAM ENI Prefix Delegation (EKS)](https://www.linkedin.com/posts/nicolasvibert_in-todays-cilium-weekly-i-cover-a-feature-activity-7287806165256732672-7n6b) · CNI
+
+### 2024
+
+- #52 · Nov 2024 · [Selective Encryption](https://www.linkedin.com/posts/nicolasvibert_in-this-weeks-cilium-weekly-i-cover-a-new-activity-7256983854891069440-sqtm) · Security
+- #51 · Oct 2024 · [Per-tunnel IPsec keys](https://www.linkedin.com/posts/nicolasvibert_in-this-weeks-cilium-weekly-i-wanted-to-activity-7242859190409465857-Aa-7) · Security
+- #50 · Sep 2024 · [Gateway API Specific IP address Request](https://www.linkedin.com/posts/nicolasvibert_ever-since-cilium-116-came-out-at-the-end-activity-7239247800155189249-9kHs) · Service Mesh & Ingress/Gateway API
+- #49 · Aug 2024 · [Load Network Policies from Filesystem](https://www.linkedin.com/posts/nicolasvibert_arriving-very-soon-with-cilium-116-the-activity-7221494836405698561--lGe) · Security
+- #48 · May 2024 · [Port Range Support in Network Policy](https://www.linkedin.com/posts/nicolasvibert_cilium-116-brings-support-for-a-long-awaited-activity-7213916308936028160-C6oi) · Security
+- #47 · Jul 2024 · [BFD](https://www.linkedin.com/posts/nicolasvibert_with-containerlab-i-can-build-a-virtual-activity-7212115285246451713-QDan) · BGP & External Networking
+- #46 · Jul 2024 · [Local Redirect Policy](https://www.linkedin.com/posts/nicolasvibert_in-%F0%9D%98%8A%F0%9D%98%AA%F0%9D%98%AD%F0%9D%98%AA%F0%9D%98%B6%F0%9D%98%AE-%F0%9D%98%9E%F0%9D%98%A6%F0%9D%98%A6%F0%9D%98%AC%F0%9D%98%AD%F0%9D%98%BA-%F0%9D%98%8C%F0%9D%98%B1%F0%9D%98%AA%F0%9D%98%B4%F0%9D%98%B0%F0%9D%98%A5-activity-7219624925123223552-REtO) · CNI
+- #45 · Jul 2024 · [Service Traffic Distribution](https://www.linkedin.com/posts/nicolasvibert_cilium-116-will-support-kubernetess-3rd-activity-7211373294019592192-8pyI) · Service Mesh & Ingress/Gateway API
+- #44 · Jun 2024 · [Cilium Gateway API GAMMA](https://www.linkedin.com/posts/nicolasvibert_in-this-weeks-cilium-weekly-i-cover-a-new-activity-7208839190573137931-AR7e) · Service Mesh & Ingress/Gateway API
+- #43 · May 2024 · [Multicast on Kubernetes with Cilium](https://www.linkedin.com/posts/nicolasvibert_in-episode-43-of-cilium-weekly-i-cover-a-activity-7193536716744335360-2M8O) · CNI
+- #42 · Jan 2024 · [gRPC Routing with Cilium Gateway API](https://www.linkedin.com/posts/nicolasvibert_the-upcoming-cilium-115-adds-support-for-activity-7153778923909124097-syTp) · Service Mesh & Ingress/Gateway API
+
+### 2023
+
+- #41 · Dec 2023 · [Terraform Provider for Cilium](https://www.linkedin.com/posts/nicolasvibert_cilium-activity-7141043834196520960-tWF3) · GitOps & Infra As Code
+- #40 · Dec 2023 · [Contributing to Cilium Docs](https://www.linkedin.com/posts/nicolasvibert_in-this-weeks-cilium-weekly-episode-40-activity-7137463231081558016-8Eip) · CNI
+- #39 · Nov 2023 · [BGP MD5 Authentication](https://www.linkedin.com/posts/nicolasvibert_in-this-new-episode-of-cilium-weekly-episode-activity-7135262135843999745-GERn) · BGP & External Networking
+- #38 · Nov 2023 · [Cilium Multi Network](https://www.linkedin.com/posts/nicolasvibert_cilium-activity-7125856868249264128-yhz7) · CNI
+- #37 · Oct 2023 · [BGP over IPv6](https://www.linkedin.com/posts/nicolasvibert_cilium-activity-7120714338662768640-L24g) · BGP & External Networking
+- #36 · Oct 2023 · [Multi-Pool IPAM](https://www.linkedin.com/posts/nicolasvibert_cilium-activity-7117789679810191360-oSxf) · CNI
+- #35 · Oct 2023 · [NAT46 & NAT64](https://www.linkedin.com/posts/nicolasvibert_cilium-activity-7115247365220913153-BImJ) · Networking
+- #34 · Sep 2023 · [Bandwidth Manager](https://www.linkedin.com/posts/nicolasvibert_in-episode-34-of-cilium-weekly-i-cover-a-activity-7112015058301251584-kqSH) · CNI
+- #33 · Sep 2023 · [Traffic Mirroring](https://www.linkedin.com/posts/nicolasvibert_in-episode-33-of-cilium-weekly-i-explore-activity-7109468624926425090-ZBLy) · Service Mesh & Ingress/Gateway API
+- #32 · Sep 2023 · [BGP Route Visibility](https://www.linkedin.com/posts/nicolasvibert_episode-32-of-cilium-weekly-bgp-routes-status-activity-7106963632923521025-0rY-) · BGP & External Networking
+- #31 · Sep 2023 · [HTTP Redirect with Cilium Gateway API](https://www.linkedin.com/posts/nicolasvibert_episode-31-of-cilium-weekly-http-redirect-activity-7104817213613686784-GvzD) · Service Mesh & Ingress/Gateway API
+- #30 · Aug 2023 · [External Traffic Policy](https://www.linkedin.com/posts/nicolasvibert_new-cilium-feature-this-week-and-my-activity-7102264123861688321-bZq1) · BGP & External Networking
+- #29 · Jul 2023 · [Mutual Authentication](https://www.linkedin.com/posts/nicolasvibert_new-cilium-feature-this-week-mutual-authentication-activity-7091814688023269376-wQ8S) · Security · also on [YouTube](https://www.youtube.com/watch?v=tE9U1gNWzqs)
+- #28 · Jul 2023 · [L2 Announcements](https://lnkd.in/ed36MAnK) · BGP & External Networking · also on [YouTube](https://www.youtube.com/watch?v=SmAKlK37KeU)
+- #27 · Jul 2023 · [BIG TCP for IPv4](https://lnkd.in/e8xDpAAa) · CNI · also on [YouTube](https://www.youtube.com/watch?v=YLmu_m80_S8)
+- #26 · Jul 2023 · [Envoy deployed as a DaemonSet](https://lnkd.in/e3YwtCxf) · Service Mesh · also on [YouTube](https://www.youtube.com/watch?v=YqcDQuvQW84)
+- #25 · Jun 2023 · [Layer 7 Network Policies with Cilium WireGuard encryption](https://lnkd.in/eUS8QA6U) · BGP & External Networking · also on [YouTube](https://www.youtube.com/watch?v=JFBgL5tiV2w)
+- #24 · Jun 2023 · [BGP Graceful Restart](https://lnkd.in/eu3hbU2w) · BGP & External Networking · also on [YouTube](https://www.youtube.com/watch?v=6sd8pVBX1Hk)
+- #23 · Jun 2023 · [eBGP Multihop](https://lnkd.in/e4uYCtU7) · BGP & External Networking · also on [YouTube](https://www.youtube.com/watch?v=4PBEnBsW9I0)
+- #22 · Jun 2023 · [BGP Timers](https://lnkd.in/eu4r5AHF) · BGP & External Networking · also on [YouTube](https://www.youtube.com/watch?v=SHY4-6DYYAQ)
+- #21 · Jun 2023 · [TLS Passthrough, using the Cilium Gateway API TLSRoute](https://lnkd.in/eeJ68-mq) · Service Mesh & Ingress/Gateway API · also on [YouTube](https://www.youtube.com/watch?v=2qfDWu-v8RE)
+- #20 · May 2023 · [Golden Signals, Hubble and Grafana](https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-all-about-activity-7062404505904009216-AyOI) · Observability
+- #19 · May 2023 · From FQDN in Network Policy · Enterprise Product (link unavailable)
+- #18 · Apr 2023 · [Cilium CLI Helm Mode](https://lnkd.in/e_XSH7N5) · Operations
+- #17 · Apr 2023 · [Cilium CLI BGP](https://lnkd.in/evH_Qf25) · BGP & External Networking
+- #16 · Apr 2023 · [Cross-Namespace Routing with Gateway API](https://lnkd.in/eAGn9e8U) · Service Mesh & Ingress/Gateway API · also on [YouTube](https://www.youtube.com/watch?v=QMpXjjb9UyM)
+- #15 · Mar 2023 · [Re-introducing Hubble - Hubble UI - Service Map](https://www.linkedin.com/posts/nicolasvibert_this-weeks-cilium-feature-is-not-a-new-one-activity-7046457144660914178-opJq) · Observability · also on [YouTube](https://www.youtube.com/watch?v=M0hZRvF8CpQ)
+- #14 · Mar 2023 · [Node-to-Node Encryption with WireGuard](https://lnkd.in/esc4j9mS) · Service Mesh & Security
+- #13 · Mar 2023 · [Gateway API Header Modification](https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-another-activity-7038795415307059201-ntzj) · Service Mesh & Ingress/Gateway API · also on [YouTube](https://www.youtube.com/watch?v=IGQyt4noFVg)
+- #12 · Feb 2023 · [Migrating to Cilium](https://www.linkedin.com/posts/nicolasvibert_this-weeks-cilium-feature-is-all-about-answering-activity-7037059236857565184-jOQU) · CNI
+- #11 · Feb 2023 · [Internal Traffic Policy](https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-the-support-activity-7029382661064253440--j8G) · Networking
+- #10 · Feb 2023 · [L7 Load Balancing for Kubernetes Services](https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-pretty-activity-7026466677152194561-uKy-) · Service Mesh & Ingress/Gateway API
+- #9 · Feb 2023 · [Ingress to Gateway](https://www.linkedin.com/posts/nicolasvibert_last-week-i-discovered-a-nice-little-kubernetes-activity-7024284802019151872-cSKc) · Service Mesh & Ingress/Gateway API
+- #8 · Jan 2023 · [SBOM](https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-all-about-activity-7023879717153828864-yeBa) · Security
+- #7 · Jan 2023 · [BGP Service Announcement](https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-the-introduction-activity-7020712858011226112-wzip) · BGP & External Networking
+
+### 2022
+
+- #6 · Dec 2022 · [SCTP](https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-and-the-activity-7010608832628334593-fP8w) · CNI
+- #5 · Dec 2022 · [LB-IPAM](https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-called-activity-7008040518269968384-evEa) · CNI
+- #4 · Dec 2022 · [HTTP Traffic Splitting](https://www.linkedin.com/posts/nicolasvibert_the-upcoming-cilium-113-release-comes-fully-activity-7005485344875773953-fts1) · Service Mesh & Ingress/Gateway API
+- #3 · Nov 2022 · [Gateway API](https://www.linkedin.com/posts/nicolasvibert_gateway-api-is-coming-soon-to-cilium-it-activity-7000773245905838081-PLuC) · Service Mesh & Ingress/Gateway API
+- #2 · Oct 2022 · [Shared Load Balancer](https://www.linkedin.com/posts/nicolasvibert_been-looking-at-the-upcoming-cilium-113-activity-6993895136854220801-zmdV) · Service Mesh & Ingress/Gateway API
+- #1 · Aug 2022 · [Dual Stack](https://www.linkedin.com/posts/nicolasvibert_inspired-by-a-recent-video-by-duffie-cooley-activity-6972925197297311744-tX8U) · CNI
+
+## Other videos (7)
 
 - 8 Dec 2026 · [Isovalent Networking for Kubernetes 1.20: Egress Gateway HA Upstream Readiness](https://www.youtube.com/watch?v=AZEpCRZ2_DI) · Isovalent
 - 8 Dec 2026 · [Isovalent Networking for Kubernetes 1.20: Egress Gateway HA for IPv6](https://www.youtube.com/watch?v=h4LfWwPoMzE) · Isovalent
 - 8 Dec 2026 · [Isovalent Networking for Kubernetes 1.20: BGP TCP-AO and Hitless Key Rotation](https://www.youtube.com/watch?v=Cgi1BF4raJk) · Isovalent
 - 8 Dec 2026 · [Isovalent Networking for Kubernetes 1.20: Automatic netkit Datapath Selection](https://www.youtube.com/watch?v=0OdjmoOiL04) · Isovalent
 - 2 Dec 2026 · [An Introduction to Shirudo](https://www.youtube.com/watch?v=oal9z03Dqro) · Shirudo
-- 6 Oct 2023 · [Layer 2 Announcements with Cilium](https://www.youtube.com/watch?v=SmAKlK37KeU) · Isovalent
-- 4 Oct 2023 · [Mutual Authentication with Cilium](https://www.youtube.com/watch?v=tE9U1gNWzqs) · Isovalent
-- 25 Aug 2023 · [BIG TCP Over IPv4 With Cilium](https://www.youtube.com/watch?v=YLmu_m80_S8) · Isovalent
-- 31 Jul 2023 · [Cilium 1.14 Feature: TLS Passthrough with the Cilium Gateway API](https://www.youtube.com/watch?v=2qfDWu-v8RE) · Isovalent
-- 27 Jul 2023 · [Cilium 1.14 Feature: eBGP Multihop](https://www.youtube.com/watch?v=4PBEnBsW9I0) · Isovalent
-- 24 Jul 2023 · [Cilium 1.14 Feature: Envoy as a Daemonset](https://www.youtube.com/watch?v=YqcDQuvQW84) · Isovalent
-- 19 Jul 2023 · [WireGuard Improvement in 1.14: Support for L7 Policies](https://www.youtube.com/watch?v=JFBgL5tiV2w) · Isovalent
-- 11 Jul 2023 · [Cilium Custom BGP Timers](https://www.youtube.com/watch?v=SHY4-6DYYAQ) · Isovalent
-- 7 Jul 2023 · [Cilium BGP Graceful Restart](https://www.youtube.com/watch?v=6sd8pVBX1Hk) · Isovalent
-- 29 Mar 2023 · [Cilium Gateway API: Cross-Namespace Routing](https://www.youtube.com/watch?v=QMpXjjb9UyM) · Isovalent
-- 27 Mar 2023 · [Back to Basics: Hubble UI](https://www.youtube.com/watch?v=M0hZRvF8CpQ) · Isovalent
 - 24 Mar 2023 · [Back to Basics: L7 Flow Visibility](https://www.youtube.com/watch?v=PHLEzz48R-c) · Isovalent
 - 6 Mar 2023 · [Gateway API TLS Termination](https://www.youtube.com/watch?v=HtikxeCn4ug) · Isovalent
-- 1 Mar 2023 · [Cilium Gateway API: HTTP Header Modifier](https://www.youtube.com/watch?v=IGQyt4noFVg) · Isovalent

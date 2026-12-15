@@ -7,7 +7,9 @@
 #
 # House style: British spelling, no em dashes.
 
-# The six cards under "Selected work". kind: book | course | lab | paper | report
+# The cards under "Selected work", most important first (the phone layout shows the first six, the
+# desktop layout up to nine: see config/profile.yml). kind: book | course | lab | paper | report | series
+# `meta` can use {weekly}, the number of Cilium Weekly episodes.
 featured:
   - kind: book
     title: "Cilium: Up and Running"
@@ -21,18 +23,30 @@ featured:
     title: "Cilium Essential Training"
     meta: "LinkedIn Learning, 2026. 3,000+ learners"
     url: https://www.linkedin.com/learning/cilium-essential-training-hands-on-kubernetes-networking-with-ebpf-57337523
-  - kind: course
-    title: "eBPF Essentials: Build and Run Your First eBPF Program"
-    meta: "LinkedIn Learning, 2026"
-    url: https://www.linkedin.com/learning/ebpf-essentials-build-and-run-your-first-ebpf-program
   - kind: lab
     title: Connecting and Securing MCP Servers on Kubernetes
     meta: "Free hands-on lab, 2026"
     url: https://isovalent.com/labs/cilium-mcp/
+  - kind: series
+    title: Cilium Weekly
+    meta: "{weekly} short feature demos on LinkedIn"
+    url: https://github.com/nvibert/cilium-weekly
   - kind: paper
     title: An Introduction to Shirudo
     meta: "Isovalent white paper, Dec 2026"
     url: https://isovalent.com/briefs/an-introduction-to-shirudo/
+  - kind: course
+    title: "eBPF Essentials: Build and Run Your First eBPF Program"
+    meta: "LinkedIn Learning, 2026"
+    url: https://www.linkedin.com/learning/ebpf-essentials-build-and-run-your-first-ebpf-program
+  - kind: report
+    title: State of Kubernetes Networking 2025 Report
+    meta: "Isovalent report, Nov 2025"
+    url: https://isovalent.com/reports/state-of-kubernetes-networking-2025-report/
+  - kind: book
+    title: Kubernetes Networking and Cilium
+    meta: "Isovalent ebook, 2024. Also in Chinese"
+    url: https://isovalent.com/books/kubernetes-networking-and-cilium/
 
 # Pieces on other people's sites. kind: article (I wrote it) | interview | podcast | talk | video.
 # `featured: true` puts an entry on the dashboard (newest featured first, up to config/profile.yml
@@ -246,7 +260,9 @@ labs:
     detail: "Introduction and first steps with Cilium Gateway API"
     url: https://isovalent.com/labs/cilium-gateway-api/
 
-# Short demo videos and recordings I made or presented.
+# Short demo videos and recordings I made or presented. `weekly: 27` marks a video that is also
+# episode 27 of Cilium Weekly (the series' own list is read from its repository): it is then shown
+# as that episode's YouTube link instead of as a separate video.
 videos:
   - date: 2026-12-08
     title: "Isovalent Networking for Kubernetes 1.20: Egress Gateway HA Upstream Readiness"
@@ -272,46 +288,57 @@ videos:
     title: Layer 2 Announcements with Cilium
     channel: Isovalent
     url: https://www.youtube.com/watch?v=SmAKlK37KeU
+    weekly: 28
   - date: 2023-10-04
     title: Mutual Authentication with Cilium
     channel: Isovalent
     url: https://www.youtube.com/watch?v=tE9U1gNWzqs
+    weekly: 29
   - date: 2023-08-25
     title: BIG TCP Over IPv4 With Cilium
     channel: Isovalent
     url: https://www.youtube.com/watch?v=YLmu_m80_S8
+    weekly: 27
   - date: 2023-07-31
     title: "Cilium 1.14 Feature: TLS Passthrough with the Cilium Gateway API"
     channel: Isovalent
     url: https://www.youtube.com/watch?v=2qfDWu-v8RE
+    weekly: 21
   - date: 2023-07-27
     title: "Cilium 1.14 Feature: eBGP Multihop"
     channel: Isovalent
     url: https://www.youtube.com/watch?v=4PBEnBsW9I0
+    weekly: 23
   - date: 2023-07-24
     title: "Cilium 1.14 Feature: Envoy as a Daemonset"
     channel: Isovalent
     url: https://www.youtube.com/watch?v=YqcDQuvQW84
+    weekly: 26
   - date: 2023-07-19
     title: "WireGuard Improvement in 1.14: Support for L7 Policies"
     channel: Isovalent
     url: https://www.youtube.com/watch?v=JFBgL5tiV2w
+    weekly: 25
   - date: 2023-07-11
     title: Cilium Custom BGP Timers
     channel: Isovalent
     url: https://www.youtube.com/watch?v=SHY4-6DYYAQ
+    weekly: 22
   - date: 2023-07-07
     title: Cilium BGP Graceful Restart
     channel: Isovalent
     url: https://www.youtube.com/watch?v=6sd8pVBX1Hk
+    weekly: 24
   - date: 2023-03-29
     title: "Cilium Gateway API: Cross-Namespace Routing"
     channel: Isovalent
     url: https://www.youtube.com/watch?v=QMpXjjb9UyM
+    weekly: 16
   - date: 2023-03-27
     title: "Back to Basics: Hubble UI"
     channel: Isovalent
     url: https://www.youtube.com/watch?v=M0hZRvF8CpQ
+    weekly: 15
   - date: 2023-03-24
     title: "Back to Basics: L7 Flow Visibility"
     channel: Isovalent
@@ -324,6 +351,7 @@ videos:
     title: "Cilium Gateway API: HTTP Header Modifier"
     channel: Isovalent
     url: https://www.youtube.com/watch?v=IGQyt4noFVg
+    weekly: 13
 
 courses:
   - title: "Cilium Essential Training: Hands-On Kubernetes Networking with eBPF"

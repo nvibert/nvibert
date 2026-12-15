@@ -1,0 +1,432 @@
+{
+  "repo": "nvibert/cilium-weekly",
+  "episodes": [
+    {
+      "episode": 61,
+      "date": "2025-08-01",
+      "title": "Cilium 1.18 Highlights (Guest spot by @saintdle)",
+      "url": "https://www.linkedin.com/posts/saintdle_a-little-bit-of-fun-recording-cilium-weekly-activity-7361667832218034178-6YnQ",
+      "category": "CNI"
+    },
+    {
+      "episode": 60,
+      "date": "2025-08-01",
+      "title": "Encrypted Overlay",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-this-weeks-cilium-weekly-i-cover-a-new-activity-7358844639589588993-QBHB",
+      "category": "Security"
+    },
+    {
+      "episode": 59,
+      "date": "2025-05-01",
+      "title": "Calico -> Cilium Converter Tool",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_one-of-the-biggest-blockers-for-users-migrating-activity-7330570094021939200-eDwU",
+      "category": "Network Policy"
+    },
+    {
+      "episode": 58,
+      "date": "2025-05-01",
+      "title": "Route Aggregation",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-this-weeks-cilium-weekly-i-cover-a-new-activity-7326247333338181632-SOrM",
+      "category": "BGP & External Networking"
+    },
+    {
+      "episode": 57,
+      "date": "2025-03-01",
+      "title": "Auto Route Injection and Native Routing",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_this-weeks-cilium-weekly-focuses-on-a-nice-activity-7310255927645949953-PG16",
+      "category": "CNI"
+    },
+    {
+      "episode": 56,
+      "date": "2025-03-01",
+      "title": "Ingress Bandwidth Manager",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-todays-cilium-weekly-i-look-at-an-upcoming-activity-7303368997553487872-50nB",
+      "category": "CNI"
+    },
+    {
+      "episode": 55,
+      "date": "2025-03-01",
+      "title": "VXLAN Encapsulation",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-todays-cilium-weekly-i-wanted-to-explain-activity-7302621357547171840-BVj8",
+      "category": "CNI"
+    },
+    {
+      "episode": 54,
+      "date": "2025-02-01",
+      "title": "An Introduction to Cilium",
+      "url": "https://www.ciscolive.com/on-demand/on-demand-library.html?zid=global&search=BRKCLD-2696#/session/1740098278606001dYa6",
+      "category": "General Introduction"
+    },
+    {
+      "episode": 53,
+      "date": "2025-02-01",
+      "title": "IPAM ENI Prefix Delegation (EKS)",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-todays-cilium-weekly-i-cover-a-feature-activity-7287806165256732672-7n6b",
+      "category": "CNI"
+    },
+    {
+      "episode": 52,
+      "date": "2024-11-01",
+      "title": "Selective Encryption",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-this-weeks-cilium-weekly-i-cover-a-new-activity-7256983854891069440-sqtm",
+      "category": "Security"
+    },
+    {
+      "episode": 51,
+      "date": "2024-10-01",
+      "title": "Per-tunnel IPsec keys",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-this-weeks-cilium-weekly-i-wanted-to-activity-7242859190409465857-Aa-7",
+      "category": "Security"
+    },
+    {
+      "episode": 50,
+      "date": "2024-09-01",
+      "title": "Gateway API Specific IP address Request",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_ever-since-cilium-116-came-out-at-the-end-activity-7239247800155189249-9kHs",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 49,
+      "date": "2024-08-01",
+      "title": "Load Network Policies from Filesystem",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_arriving-very-soon-with-cilium-116-the-activity-7221494836405698561--lGe",
+      "category": "Security"
+    },
+    {
+      "episode": 48,
+      "date": "2024-05-01",
+      "title": "Port Range Support in Network Policy",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_cilium-116-brings-support-for-a-long-awaited-activity-7213916308936028160-C6oi",
+      "category": "Security"
+    },
+    {
+      "episode": 47,
+      "date": "2024-07-01",
+      "title": "BFD",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_with-containerlab-i-can-build-a-virtual-activity-7212115285246451713-QDan",
+      "category": "BGP & External Networking"
+    },
+    {
+      "episode": 46,
+      "date": "2024-07-01",
+      "title": "Local Redirect Policy",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-%F0%9D%98%8A%F0%9D%98%AA%F0%9D%98%AD%F0%9D%98%AA%F0%9D%98%B6%F0%9D%98%AE-%F0%9D%98%9E%F0%9D%98%A6%F0%9D%98%A6%F0%9D%98%AC%F0%9D%98%AD%F0%9D%98%BA-%F0%9D%98%8C%F0%9D%98%B1%F0%9D%98%AA%F0%9D%98%B4%F0%9D%98%B0%F0%9D%98%A5-activity-7219624925123223552-REtO",
+      "category": "CNI"
+    },
+    {
+      "episode": 45,
+      "date": "2024-07-01",
+      "title": "Service Traffic Distribution",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_cilium-116-will-support-kubernetess-3rd-activity-7211373294019592192-8pyI",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 44,
+      "date": "2024-06-01",
+      "title": "Cilium Gateway API GAMMA",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-this-weeks-cilium-weekly-i-cover-a-new-activity-7208839190573137931-AR7e",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 43,
+      "date": "2024-05-01",
+      "title": "Multicast on Kubernetes with Cilium",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-episode-43-of-cilium-weekly-i-cover-a-activity-7193536716744335360-2M8O",
+      "category": "CNI"
+    },
+    {
+      "episode": 42,
+      "date": "2024-01-01",
+      "title": "gRPC Routing with Cilium Gateway API",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_the-upcoming-cilium-115-adds-support-for-activity-7153778923909124097-syTp",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 41,
+      "date": "2023-12-01",
+      "title": "Terraform Provider for Cilium",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_cilium-activity-7141043834196520960-tWF3",
+      "category": "GitOps & Infra As Code"
+    },
+    {
+      "episode": 40,
+      "date": "2023-12-01",
+      "title": "Contributing to Cilium Docs",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-this-weeks-cilium-weekly-episode-40-activity-7137463231081558016-8Eip",
+      "category": "CNI"
+    },
+    {
+      "episode": 39,
+      "date": "2023-11-01",
+      "title": "BGP MD5 Authentication",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-this-new-episode-of-cilium-weekly-episode-activity-7135262135843999745-GERn",
+      "category": "BGP & External Networking"
+    },
+    {
+      "episode": 38,
+      "date": "2023-11-01",
+      "title": "Cilium Multi Network",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_cilium-activity-7125856868249264128-yhz7",
+      "category": "CNI"
+    },
+    {
+      "episode": 37,
+      "date": "2023-10-01",
+      "title": "BGP over IPv6",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_cilium-activity-7120714338662768640-L24g",
+      "category": "BGP & External Networking"
+    },
+    {
+      "episode": 36,
+      "date": "2023-10-01",
+      "title": "Multi-Pool IPAM",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_cilium-activity-7117789679810191360-oSxf",
+      "category": "CNI"
+    },
+    {
+      "episode": 35,
+      "date": "2023-10-01",
+      "title": "NAT46 & NAT64",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_cilium-activity-7115247365220913153-BImJ",
+      "category": "Networking"
+    },
+    {
+      "episode": 34,
+      "date": "2023-09-01",
+      "title": "Bandwidth Manager",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-episode-34-of-cilium-weekly-i-cover-a-activity-7112015058301251584-kqSH",
+      "category": "CNI"
+    },
+    {
+      "episode": 33,
+      "date": "2023-09-01",
+      "title": "Traffic Mirroring",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_in-episode-33-of-cilium-weekly-i-explore-activity-7109468624926425090-ZBLy",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 32,
+      "date": "2023-09-01",
+      "title": "BGP Route Visibility",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_episode-32-of-cilium-weekly-bgp-routes-status-activity-7106963632923521025-0rY-",
+      "category": "BGP & External Networking"
+    },
+    {
+      "episode": 31,
+      "date": "2023-09-01",
+      "title": "HTTP Redirect with Cilium Gateway API",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_episode-31-of-cilium-weekly-http-redirect-activity-7104817213613686784-GvzD",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 30,
+      "date": "2023-08-01",
+      "title": "External Traffic Policy",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_new-cilium-feature-this-week-and-my-activity-7102264123861688321-bZq1",
+      "category": "BGP & External Networking"
+    },
+    {
+      "episode": 29,
+      "date": "2023-07-01",
+      "title": "Mutual Authentication",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_new-cilium-feature-this-week-mutual-authentication-activity-7091814688023269376-wQ8S",
+      "category": "Security"
+    },
+    {
+      "episode": 28,
+      "date": "2023-07-01",
+      "title": "L2 Announcements",
+      "url": "https://lnkd.in/ed36MAnK",
+      "category": "BGP & External Networking"
+    },
+    {
+      "episode": 27,
+      "date": "2023-07-01",
+      "title": "BIG TCP for IPv4",
+      "url": "https://lnkd.in/e8xDpAAa",
+      "category": "CNI"
+    },
+    {
+      "episode": 26,
+      "date": "2023-07-01",
+      "title": "Envoy deployed as a DaemonSet",
+      "url": "https://lnkd.in/e3YwtCxf",
+      "category": "Service Mesh"
+    },
+    {
+      "episode": 25,
+      "date": "2023-06-01",
+      "title": "Layer 7 Network Policies with Cilium WireGuard encryption",
+      "url": "https://lnkd.in/eUS8QA6U",
+      "category": "BGP & External Networking"
+    },
+    {
+      "episode": 24,
+      "date": "2023-06-01",
+      "title": "BGP Graceful Restart",
+      "url": "https://lnkd.in/eu3hbU2w",
+      "category": "BGP & External Networking"
+    },
+    {
+      "episode": 23,
+      "date": "2023-06-01",
+      "title": "eBGP Multihop",
+      "url": "https://lnkd.in/e4uYCtU7",
+      "category": "BGP & External Networking"
+    },
+    {
+      "episode": 22,
+      "date": "2023-06-01",
+      "title": "BGP Timers",
+      "url": "https://lnkd.in/eu4r5AHF",
+      "category": "BGP & External Networking"
+    },
+    {
+      "episode": 21,
+      "date": "2023-06-01",
+      "title": "TLS Passthrough, using the Cilium Gateway API TLSRoute",
+      "url": "https://lnkd.in/eeJ68-mq",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 20,
+      "date": "2023-05-01",
+      "title": "Golden Signals, Hubble and Grafana",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-all-about-activity-7062404505904009216-AyOI",
+      "category": "Observability"
+    },
+    {
+      "episode": 19,
+      "date": "2023-05-01",
+      "title": "From FQDN in Network Policy",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-was-a-fun-activity-activity-7059507271965229056-NhEt",
+      "category": "Enterprise Product"
+    },
+    {
+      "episode": 18,
+      "date": "2023-04-01",
+      "title": "Cilium CLI Helm Mode",
+      "url": "https://lnkd.in/e_XSH7N5",
+      "category": "Operations"
+    },
+    {
+      "episode": 17,
+      "date": "2023-04-01",
+      "title": "Cilium CLI BGP",
+      "url": "https://lnkd.in/evH_Qf25",
+      "category": "BGP & External Networking"
+    },
+    {
+      "episode": 16,
+      "date": "2023-04-01",
+      "title": "Cross-Namespace Routing with Gateway API",
+      "url": "https://lnkd.in/eAGn9e8U",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 15,
+      "date": "2023-03-01",
+      "title": "Re-introducing Hubble - Hubble UI - Service Map",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_this-weeks-cilium-feature-is-not-a-new-one-activity-7046457144660914178-opJq",
+      "category": "Observability"
+    },
+    {
+      "episode": 14,
+      "date": "2023-03-01",
+      "title": "Node-to-Node Encryption with WireGuard",
+      "url": "https://lnkd.in/esc4j9mS",
+      "category": "Service Mesh & Security"
+    },
+    {
+      "episode": 13,
+      "date": "2023-03-01",
+      "title": "Gateway API Header Modification",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-another-activity-7038795415307059201-ntzj",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 12,
+      "date": "2023-02-01",
+      "title": "Migrating to Cilium",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_this-weeks-cilium-feature-is-all-about-answering-activity-7037059236857565184-jOQU",
+      "category": "CNI"
+    },
+    {
+      "episode": 11,
+      "date": "2023-02-01",
+      "title": "Internal Traffic Policy",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-the-support-activity-7029382661064253440--j8G",
+      "category": "Networking"
+    },
+    {
+      "episode": 10,
+      "date": "2023-02-01",
+      "title": "L7 Load Balancing for Kubernetes Services",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-pretty-activity-7026466677152194561-uKy-",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 9,
+      "date": "2023-02-01",
+      "title": "Ingress to Gateway",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_last-week-i-discovered-a-nice-little-kubernetes-activity-7024284802019151872-cSKc",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 8,
+      "date": "2023-01-01",
+      "title": "SBOM",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-all-about-activity-7023879717153828864-yeBa",
+      "category": "Security"
+    },
+    {
+      "episode": 7,
+      "date": "2023-01-01",
+      "title": "BGP Service Announcement",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-the-introduction-activity-7020712858011226112-wzip",
+      "category": "BGP & External Networking"
+    },
+    {
+      "episode": 6,
+      "date": "2022-12-01",
+      "title": "SCTP",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-and-the-activity-7010608832628334593-fP8w",
+      "category": "CNI"
+    },
+    {
+      "episode": 5,
+      "date": "2022-12-01",
+      "title": "LB-IPAM",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_this-weeks-new-cilium-feature-is-called-activity-7008040518269968384-evEa",
+      "category": "CNI"
+    },
+    {
+      "episode": 4,
+      "date": "2022-12-01",
+      "title": "HTTP Traffic Splitting",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_the-upcoming-cilium-113-release-comes-fully-activity-7005485344875773953-fts1",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 3,
+      "date": "2022-11-01",
+      "title": "Gateway API",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_gateway-api-is-coming-soon-to-cilium-it-activity-7000773245905838081-PLuC",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 2,
+      "date": "2022-10-01",
+      "title": "Shared Load Balancer",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_been-looking-at-the-upcoming-cilium-113-activity-6993895136854220801-zmdV",
+      "category": "Service Mesh & Ingress/Gateway API"
+    },
+    {
+      "episode": 1,
+      "date": "2022-08-01",
+      "title": "Dual Stack",
+      "url": "https://www.linkedin.com/posts/nicolasvibert_inspired-by-a-recent-video-by-duffie-cooley-activity-6972925197297311744-tX8U",
+      "category": "CNI"
+    }
+  ]
+}

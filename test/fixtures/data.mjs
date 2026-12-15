@@ -31,6 +31,17 @@ const item = (type, date, title, authors = ['Nico Vibert'], extra = {}) => ({
   type, title, date, authors, translation: false, ...extra,
 });
 
+export const weekly = {
+  repo: 'nvibert/cilium-weekly',
+  episodes: [
+    { episode: 61, date: '2025-08-01', title: 'Cilium 1.18 Highlights (Guest spot by @saintdle)', url: 'https://www.linkedin.com/posts/saintdle_example', category: 'CNI' },
+    { episode: 54, date: '2025-02-01', title: 'An Introduction to Cilium', url: 'https://www.ciscolive.com/on-demand/on-demand-library.html?zid=global&search=BRKCLD-2696#/session/1', category: 'General Introduction' },
+    { episode: 27, date: '2023-07-01', title: 'BIG TCP for IPv4', url: 'https://www.linkedin.com/posts/nicolasvibert_example-27', category: 'CNI' },
+    { episode: 19, date: '2023-05-01', title: 'From FQDN in Network Policy', url: 'https://www.linkedin.com/posts/nicolasvibert_removed', category: 'Enterprise Product' },
+    { episode: 1, date: '2022-08-01', title: 'Dual Stack & "quotes" <b>', url: 'https://lnkd.in/example1', category: 'CNI' },
+  ],
+};
+
 export const isovalent = {
   items: [
     item('blog', '2026-12-08', 'Cilium & "Gateway API": <b>bold</b> \'quotes\'', ['Nico Vibert', 'Dean Lewis']),

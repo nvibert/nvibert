@@ -138,7 +138,13 @@ function publishingCard(ctx, x, y, width, height) {
   const pad = 26;
   parts.push(ts.text('Publishing', x + pad, y + 44, { face: 'bold', size: 22, tracking: -0.4, fill: palette.ink }));
   const first = years[0]?.year ?? '';
-  parts.push(ts.text(`${model.articleCount} articles and reports since ${first}, plus books`, x + pad, y + 68, { size: 14, fill: palette.muted }));
+  const subtitles = [
+    `${model.articleCount} articles and reports since ${first}, plus books and ${model.videos.total} videos`,
+    `${model.articleCount} articles and reports since ${first}, plus ${model.videos.total} videos`,
+    `${model.articleCount} articles and reports since ${first}`,
+  ];
+  const subtitle = subtitles.find(text => ts.measure(text, { size: 14 }) <= width - 2 * pad) ?? subtitles.at(-1);
+  parts.push(ts.text(subtitle, x + pad, y + 68, { size: 14, fill: palette.muted }));
   parts.push(publishingChart(ts, palette, {
     x: x + pad, y: y + 98, width: width - 2 * pad, height: height - 98 - 56, years, currentYear: Number(model.asOf.slice(0, 4)),
   }));
@@ -214,13 +220,14 @@ function heading(ctx, title, note) {
 
 function work(ctx) {
   const { ts, palette, M, inner, compact, model } = ctx;
-  const head = heading(ctx, 'Selected work', 'Books, courses, labs and white papers');
+  const head = heading(ctx, 'Selected work', 'Books, courses, labs, videos and reports');
   const columns = compact ? 1 : 3;
   const gap = 12;
   const width = (inner - gap * (columns - 1)) / columns;
   const height = 124;
   const parts = [head.body];
-  model.featured.forEach((item, i) => {
+  const items = model.featured.slice(0, compact ? model.featuredRows.compact : model.featuredRows.desktop);
+  items.forEach((item, i) => {
     const kind = KINDS[item.kind] ?? KINDS.paper;
     const x = M + (i % columns) * (width + gap);
     const y = head.h + Math.floor(i / columns) * (height + gap);
@@ -233,7 +240,7 @@ function work(ctx) {
     lines.forEach((text, n) => parts.push(ts.text(text, x + 18, y + 64 + n * 22, { face: 'bold', size: 17, tracking: -0.2, fill: palette.ink })));
     parts.push(ts.text(ts.truncate(item.meta, width - 36, { size: 13 }), x + 18, y + height - 16, { size: 13, fill: palette.muted }));
   });
-  const rows = Math.ceil(model.featured.length / columns);
+  const rows = Math.ceil(items.length / columns);
   return { h: head.h + rows * (height + gap) - gap, body: parts.join('') };
 }
 

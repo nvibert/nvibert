@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildModel, buildTimeline, dayOf, formatDate, formatMonth, formatRange, publishingByYear, selectElsewhere } from '../scripts/lib/model.mjs';
+import { buildModel, buildTimeline, buildVideos, dayOf, formatDate, formatMonth, formatRange, publishingByYear, selectElsewhere } from '../scripts/lib/model.mjs';
 
 test('normalises timestamps to UTC days', () => {
   assert.equal(dayOf('2026-12-15'), '2026-12-15');
@@ -126,6 +126,49 @@ test('the elsewhere list shows featured entries newest first, or the newest when
   assert.deepEqual(selectElsewhere(entries, 2).map(entry => entry.title), ['newest featured', 'mid featured']);
   assert.deepEqual(selectElsewhere(entries.map(({ featured, ...rest }) => rest), 2).map(entry => entry.title), ['newest featured', 'new unfeatured']);
   assert.deepEqual(selectElsewhere(undefined, 3), []);
+});
+
+test('cross-references Cilium Weekly with the videos listed by hand', () => {
+  const weekly = {
+    repo: 'a/b',
+    episodes: [
+      { episode: 28, date: '2023-07-01', title: 'L2', url: 'https://linkedin.example/28', category: 'x' },
+      { episode: 19, date: '2023-05-01', title: 'Gone', url: 'https://linkedin.example/19', category: 'x' },
+      { episode: 1, date: '2022-08-01', title: 'First', url: 'https://linkedin.example/1', category: 'x' },
+    ],
+  };
+  const videos = [
+    { date: '2023-10-06', title: 'L2 on YouTube', url: 'https://youtube.example/28', weekly: 28 },
+    { date: '2026-12-02', title: 'Standalone', url: 'https://youtube.example/standalone' },
+    { date: '2023-03-01', title: 'Names an episode that is not in the list', url: 'https://youtube.example/99', weekly: 99 },
+  ];
+  const result = buildVideos(videos, weekly, { brokenLinks: [19] });
+  assert.deepEqual(
+    result.weekly.map(entry => [entry.episode, entry.youtube, entry.url]),
+    [[28, 'https://youtube.example/28', 'https://linkedin.example/28'], [19, undefined, undefined], [1, undefined, 'https://linkedin.example/1']],
+    'a YouTube video becomes its episode\'s second link, and a removed post is listed without a link',
+  );
+  assert.deepEqual(result.other.map(video => video.title), ['Standalone', 'Names an episode that is not in the list']);
+  assert.equal(result.total, 5, 'a video that is also an episode is counted once');
+  assert.equal(result.repo, 'a/b');
+  assert.deepEqual(buildVideos(undefined, undefined), { weekly: [], other: [], total: 0, repo: '' });
+});
+
+test('the featured cards can quote the Cilium Weekly count, and the card limits come from the config', () => {
+  const model = buildModel({
+    config: { login: 'x', name: 'X', topics: [], links: [], isovalent: { author: 'A' }, tiles: [], featured: { rows: 6, mobileRows: 3 } },
+    highlights: {
+      featured: [{ kind: 'series', title: 'Cilium Weekly', meta: '{weekly} short demos', url: 'https://example.com' }],
+      videos: [{ date: '2023-01-01', title: 'V', channel: 'C', url: 'https://youtube.example/v' }],
+    },
+    snapshot: { generatedAt: '2026-01-01T00:00:00Z', github: { mergedPullRequests: { total: 1, repos: [] }, contributions: { total: 0, weeks: [] }, pinned: [] } },
+    isovalent: { items: [], events: [] },
+    weekly: { repo: 'a/b', episodes: [{ episode: 1, date: '2022-08-01', title: 'T', url: 'https://linkedin.example/1', category: 'c' }, { episode: 2, date: '2022-09-01', title: 'U', url: 'https://linkedin.example/2', category: 'c' }] },
+    asOf: '2026-12-15',
+  });
+  assert.equal(model.featured[0].meta, '2 short demos');
+  assert.deepEqual(model.featuredRows, { desktop: 6, compact: 3 });
+  assert.equal(model.counts.videos, 3);
 });
 
 test('older webinars listed by hand join the discovered ones without duplicates', () => {

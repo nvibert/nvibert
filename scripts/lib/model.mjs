@@ -77,16 +77,46 @@ export function selectElsewhere(entries, rows) {
   return (featured.length ? featured : all).slice(0, rows);
 }
 
-function buildTiles(config, { items, github, labs, externalArticles }) {
+/**
+ * Cross-references the Cilium Weekly episode list with the videos listed by hand: a video that names an
+ * episode (`weekly: 27`) becomes that episode's "also on YouTube" link instead of a separate entry.
+ * Episodes in `brokenLinks` (posts that have been removed) are listed without a link.
+ */
+export function buildVideos(highlightVideos, weekly, { brokenLinks = [] } = {}) {
+  const broken = new Set(brokenLinks.map(Number));
+  const videos = dated(highlightVideos);
+  const byEpisode = new Map(videos.filter(video => video.weekly).map(video => [Number(video.weekly), video]));
+  const episodes = (weekly?.episodes ?? []).map(entry => ({
+    ...entry,
+    date: dayOf(entry.date),
+    url: broken.has(entry.episode) ? undefined : entry.url,
+    youtube: byEpisode.get(entry.episode)?.url,
+  })).sort((a, b) => b.episode - a.episode);
+  const known = new Set(episodes.map(entry => entry.episode));
+  const other = videos.filter(video => !(video.weekly && known.has(Number(video.weekly))));
+  return { weekly: episodes, other, total: episodes.length + other.length, repo: weekly?.repo ?? '' };
+}
+
+function buildCounts({ items, github, labs, externalArticles, videos }) {
   const articles = items.filter(item => ARTICLE_TYPES.has(item.type) && !item.translation);
   const years = [...articles, ...externalArticles].map(item => Number(item.date.slice(0, 4)));
-  const articleCount = articles.length + externalArticles.length;
   const prs = github.mergedPullRequests;
-  const values = { since: years.length ? Math.min(...years) : '', articles: articleCount, repos: prs.repos.length, prs: prs.total, labs: labs.length };
-  const computed = { articles: articleCount, mergedPullRequests: prs.total, labs: labs.length };
+  return {
+    since: years.length ? Math.min(...years) : '',
+    articles: articles.length + externalArticles.length,
+    repos: prs.repos.length,
+    prs: prs.total,
+    labs: labs.length,
+    videos: videos.total,
+    weekly: videos.weekly.length,
+  };
+}
+
+function buildTiles(config, counts) {
+  const computed = { articles: counts.articles, mergedPullRequests: counts.prs, labs: counts.labs, videos: counts.videos };
   return config.tiles.map(tile => {
     if (tile.source && !(tile.source in computed)) throw new Error(`Unknown tile source "${tile.source}" in config/profile.yml`);
-    return { value: tile.value ?? number(computed[tile.source]), label: tile.label, note: fill(tile.note, values), icon: tile.icon };
+    return { value: tile.value ?? number(computed[tile.source]), label: tile.label, note: fill(tile.note, counts), icon: tile.icon };
   });
 }
 
@@ -125,7 +155,7 @@ export function buildTimeline({ curated = [], webinars = [] }, asOf, { webinars:
   return { upcoming, past, rows: [...conferences, ...shownWebinars].sort(newestFirst) };
 }
 
-export function buildModel({ config, highlights, snapshot, isovalent, asOf = new Date() }) {
+export function buildModel({ config, highlights, snapshot, isovalent, weekly = { repo: '', episodes: [] }, asOf = new Date() }) {
   const day = dayOf(asOf);
   const items = isovalent.items;
   const github = snapshot.github;
@@ -133,6 +163,8 @@ export function buildModel({ config, highlights, snapshot, isovalent, asOf = new
   const elsewhere = dated(highlights.elsewhere);
   const externalArticles = elsewhere.filter(entry => entry.kind === 'article');
   const labs = dated(highlights.labs);
+  const videos = buildVideos(highlights.videos, weekly, { brokenLinks: config.weekly?.brokenLinks });
+  const counts = buildCounts({ items, github, labs, externalArticles, videos });
 
   // Webinars: the recent ones found on isovalent.com plus older ones listed by hand, without duplicates.
   const webinars = [...isovalent.events, ...dated(highlights.webinars)]
@@ -152,7 +184,8 @@ export function buildModel({ config, highlights, snapshot, isovalent, asOf = new
     author: config.isovalent.author,
     topics: config.topics,
     links: config.links,
-    tiles: buildTiles(config, { items, github, labs, externalArticles }),
+    counts,
+    tiles: buildTiles(config, counts),
     publishing: publishingByYear(items, day, externalArticles),
     articleCount: articles.length + externalArticles.length,
     publications: items,
@@ -162,14 +195,15 @@ export function buildModel({ config, highlights, snapshot, isovalent, asOf = new
       contributions: github.contributions,
       pinned: github.pinned,
     },
-    featured: highlights.featured ?? [],
+    featured: (highlights.featured ?? []).map(item => ({ ...item, meta: fill(item.meta, counts) })),
+    featuredRows: { desktop: config.featured?.rows ?? 9, compact: config.featured?.mobileRows ?? 6 },
     elsewhere: {
       all: elsewhere,
       shown: selectElsewhere(highlights.elsewhere, config.elsewhere?.rows ?? 6),
       shownCompact: selectElsewhere(highlights.elsewhere, config.elsewhere?.mobileRows ?? 4),
     },
     labs,
-    videos: dated(highlights.videos),
+    videos,
     timeline: buildTimeline({ curated: highlights.events, webinars }, day, config.timeline),
     credentials: highlights.credentials ?? [],
     highlights,

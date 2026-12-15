@@ -69,3 +69,15 @@ timeline:
 elsewhere:
   rows: 6
   mobileRows: 4
+
+# "Selected work": how many of the cards in data/highlights.yml are shown (the order there is the priority).
+featured:
+  rows: 9
+  mobileRows: 6
+
+# Cilium Weekly: the episode list is read from this repository's README every day.
+# `brokenLinks` lists episodes whose LinkedIn post no longer exists. They are listed without a link.
+# Fix the link in that README (or remove the number from here) once the post is back.
+weekly:
+  repo: nvibert/cilium-weekly
+  brokenLinks: [19]

@@ -30,8 +30,9 @@ topics:
 
 # The row of headline numbers. A tile either shows a fixed `value`, or one computed from
 # live data with `source`. Text in {braces} is filled in from the data.
-#   source: articles            -> blog posts, briefs and reports found on isovalent.com
+#   source: articles            -> blog posts, briefs and reports on isovalent.com, plus articles I wrote elsewhere
 #   source: mergedPullRequests  -> merged PRs in other people's public repositories
+#   source: labs                -> the labs listed in data/highlights.yml
 tiles:
   - source: articles
     label: articles and reports
@@ -39,11 +40,15 @@ tiles:
     icon: pen-line
   - source: mergedPullRequests
     label: merged open-source PRs
-    note: "across {repos} repositories"
+    note: "in {repos} repos"
     icon: git-merge
+  - source: labs
+    label: hands-on labs
+    note: "free to try"
+    icon: flask-conical
   - value: "2"
     label: O'Reilly books
-    note: "one in Early Release"
+    note: "1 in Early Release"
     icon: book-open
   - value: "3,000+"
     label: LinkedIn Learning learners
@@ -55,7 +60,12 @@ tiles:
     icon: award
 
 # "On stage" shows every upcoming event, the conferences and panels from the last
-# `monthsBack` months, and the latest `webinars` webinars found on isovalent.com.
+# `monthsBack` months, and the latest `webinars` past webinars.
 timeline:
-  webinars: 3
+  webinars: 2
   monthsBack: 14
+
+# "Elsewhere": the featured entries from data/highlights.yml, newest first.
+elsewhere:
+  rows: 6
+  mobileRows: 4

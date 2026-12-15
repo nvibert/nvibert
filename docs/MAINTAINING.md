@@ -8,21 +8,32 @@ The picture at the top of the profile, the lists under it, [PUBLICATIONS.md](../
 | --- | --- | --- |
 | Merged open-source pull requests, contributions graph | The GitHub API (public data only) | Daily |
 | Blog posts, briefs, reports and books | [My author page on isovalent.com](https://isovalent.com/authors/nico-vibert/) (sitemap plus each page's author tags) | Daily |
-| Webinars and workshops | The same author page | Daily |
+| Recent webinars and workshops | The same author page. Older ones are listed by hand in `data/highlights.yml` | Daily |
 | "Upcoming" versus "past" events | Today's date against the dates in `data/highlights.yml` and on isovalent.com | Daily |
 
 New content appears on its own: publish a post as its author on isovalent.com, and it shows up here the next morning.
 
 ## What I add by hand
 
-Everything the sites can't tell the generator lives in [data/highlights.yml](../data/highlights.yml): books, courses, labs, conference talks, awards, credentials and the six "Selected work" cards. Edit it, push to `main`, and the workflow rebuilds everything straight away (it also runs when files in `config/`, `scripts/` or `assets/fonts/` change).
+Everything the sites can't tell the generator lives in [data/highlights.yml](../data/highlights.yml). Edit it, push to `main`, and the workflow rebuilds everything straight away (it also runs when files in `config/`, `scripts/` or `assets/fonts/` change). Each section is a plain list:
+
+| Section | What goes in it | Where it shows |
+| --- | --- | --- |
+| `featured` | The six cards under "Selected work" | Dashboard, README |
+| `elsewhere` | Articles I wrote on other sites, interviews, podcasts, talks and videos hosted elsewhere. `kind` is `article`, `interview`, `podcast`, `talk` or `video`; add `featured: true` to put it on the dashboard | Dashboard ("Elsewhere"), README, publications page, achievements page. Entries with `kind: article` also count towards the articles tile and the publishing chart |
+| `events` | Conferences and panels, with `date`, optional `endDate`, `detail` and `badge` | "On stage" timeline, achievements page |
+| `labs` | Hands-on labs (they are not author-tagged on Isovalent's site). The number of entries feeds the "hands-on labs" tile | Publications page, tile |
+| `videos`, `webinars`, `courses`, `books`, `awards` | Self-explanatory | Publications and achievements pages |
+| `credentials` | The chips at the foot of the dashboard | Dashboard |
 
 Rules of thumb:
 
-- Public facts only. This repository is public.
+- Public facts only, with a public link. This repository is public.
+- Check the byline before choosing `article`: if someone else wrote it and quoted or interviewed me, it is an `interview`.
 - Dates are `YYYY-MM-DD`. A conference with an `endDate` stays "upcoming" until its last day.
 - House style: British spelling, no em dashes, no hashtags.
-- `config/profile.yml` controls the name, tagline, chips, the row of headline numbers and how many webinars appear on the timeline.
+- `npm test` checks the file for typos (missing fields, unknown kinds, bad dates, duplicate or malformed links).
+- `config/profile.yml` controls the name, tagline, chips, the row of headline numbers, how many webinars appear on the timeline and how many "Elsewhere" cards are shown.
 
 ## Working on it locally
 

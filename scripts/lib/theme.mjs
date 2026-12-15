@@ -33,11 +33,16 @@ export const THEMES = {
   },
 };
 
-// Colour used for each kind of featured work.
+// Colour and icon used for each kind of featured work and of piece published elsewhere.
 export const KINDS = {
   book: { label: 'BOOK', color: 'honey', ink: 'honeyInk', icon: 'book-open' },
   course: { label: 'COURSE', color: 'blue', ink: 'blueInk', icon: 'graduation-cap' },
   lab: { label: 'LAB', color: 'green', ink: 'greenInk', icon: 'flask-conical' },
   paper: { label: 'WHITE PAPER', color: 'violet', ink: 'violetInk', icon: 'file-text' },
   report: { label: 'REPORT', color: 'violet', ink: 'violetInk', icon: 'file-text' },
+  article: { label: 'ARTICLE', color: 'honey', ink: 'honeyInk', icon: 'pen-line' },
+  interview: { label: 'INTERVIEW', color: 'violet', ink: 'violetInk', icon: 'users' },
+  podcast: { label: 'PODCAST', color: 'green', ink: 'greenInk', icon: 'mic' },
+  talk: { label: 'TALK', color: 'blue', ink: 'blueInk', icon: 'presentation' },
+  video: { label: 'VIDEO', color: 'blue', ink: 'blueInk', icon: 'video' },
 };

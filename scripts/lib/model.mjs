@@ -19,6 +19,12 @@ export function formatDate(day) {
   return `${date} ${MONTHS[month - 1]} ${year}`;
 }
 
+/** "Dec 2026". */
+export function formatMonth(day) {
+  const [year, month] = dayOf(day).split('-').map(Number);
+  return `${MONTHS[month - 1]} ${year}`;
+}
+
 /** "8–12 Feb 2027", "31 May to 4 Jun 2026" or a single date. */
 export function formatRange(start, end) {
   if (!end || dayOf(end) === dayOf(start)) return formatDate(start);
@@ -35,9 +41,20 @@ const fill = (template, values) => String(template ?? '').replace(/\{(\w+)\}/g, 
 
 const ARTICLE_TYPES = new Set(['blog', 'brief', 'report']);
 
-/** Publications per year, split into blog posts and everything else (briefs, reports, books). */
-export function publishingByYear(items, asOf) {
-  const counted = items.filter(item => !item.translation && item.date);
+const newestFirst = (a, b) => b.date.localeCompare(a.date);
+
+/** Dated entries from the highlights file, with dates normalised, newest first. */
+const dated = entries => (entries ?? []).map(entry => ({ ...entry, date: dayOf(entry.date) })).sort(newestFirst);
+
+/**
+ * Publications per year, split into blog posts and everything else (briefs, reports, books).
+ * `extraArticles` are articles published elsewhere; they count as blog posts.
+ */
+export function publishingByYear(items, asOf, extraArticles = []) {
+  const counted = [
+    ...items.filter(item => !item.translation && item.date),
+    ...extraArticles.map(article => ({ date: dayOf(article.date), type: 'blog' })),
+  ];
   if (!counted.length) return [];
   const first = Math.min(...counted.map(item => Number(item.date.slice(0, 4))));
   const last = Number(dayOf(asOf).slice(0, 4));
@@ -53,14 +70,23 @@ export function publishingByYear(items, asOf) {
   return years;
 }
 
-function buildTiles(config, { items, github }) {
+/** The entries shown on the dashboard: the featured ones (or, if none are marked, the newest), newest first. */
+export function selectElsewhere(entries, rows) {
+  const all = dated(entries);
+  const featured = all.filter(entry => entry.featured);
+  return (featured.length ? featured : all).slice(0, rows);
+}
+
+function buildTiles(config, { items, github, labs, externalArticles }) {
   const articles = items.filter(item => ARTICLE_TYPES.has(item.type) && !item.translation);
-  const since = articles.length ? Math.min(...articles.map(item => Number(item.date.slice(0, 4)))) : '';
+  const years = [...articles, ...externalArticles].map(item => Number(item.date.slice(0, 4)));
+  const articleCount = articles.length + externalArticles.length;
   const prs = github.mergedPullRequests;
-  const values = { since, articles: articles.length, repos: prs.repos.length, prs: prs.total };
+  const values = { since: years.length ? Math.min(...years) : '', articles: articleCount, repos: prs.repos.length, prs: prs.total, labs: labs.length };
+  const computed = { articles: articleCount, mergedPullRequests: prs.total, labs: labs.length };
   return config.tiles.map(tile => {
-    const value = tile.value ?? (tile.source === 'articles' ? number(articles.length) : number(prs.total));
-    return { value, label: tile.label, note: fill(tile.note, values), icon: tile.icon };
+    if (tile.source && !(tile.source in computed)) throw new Error(`Unknown tile source "${tile.source}" in config/profile.yml`);
+    return { value: tile.value ?? number(computed[tile.source]), label: tile.label, note: fill(tile.note, values), icon: tile.icon };
   });
 }
 
@@ -89,7 +115,6 @@ export function buildTimeline({ curated = [], webinars = [] }, asOf, { webinars:
     endDate: event.endDate ? dayOf(event.endDate) : undefined,
     upcoming: dayOf(event.endDate ?? event.date) >= today,
   }));
-  const newestFirst = (a, b) => b.date.localeCompare(a.date);
   const upcoming = all.filter(event => event.upcoming).sort((a, b) => a.date.localeCompare(b.date));
   const past = all.filter(event => !event.upcoming).sort(newestFirst);
   const conferences = all.filter(event => event.kind === 'conference' && (event.upcoming || event.date >= cutoff));
@@ -105,6 +130,14 @@ export function buildModel({ config, highlights, snapshot, isovalent, asOf = new
   const items = isovalent.items;
   const github = snapshot.github;
   const articles = items.filter(item => ARTICLE_TYPES.has(item.type) && !item.translation);
+  const elsewhere = dated(highlights.elsewhere);
+  const externalArticles = elsewhere.filter(entry => entry.kind === 'article');
+  const labs = dated(highlights.labs);
+
+  // Webinars: the recent ones found on isovalent.com plus older ones listed by hand, without duplicates.
+  const webinars = [...isovalent.events, ...dated(highlights.webinars)]
+    .filter((event, index, all) => all.findIndex(other => other.url === event.url) === index);
+
   return {
     asOf: day,
     updated: dayOf(snapshot.generatedAt),
@@ -119,9 +152,9 @@ export function buildModel({ config, highlights, snapshot, isovalent, asOf = new
     author: config.isovalent.author,
     topics: config.topics,
     links: config.links,
-    tiles: buildTiles(config, { items, github }),
-    publishing: publishingByYear(items, day),
-    articleCount: articles.length,
+    tiles: buildTiles(config, { items, github, labs, externalArticles }),
+    publishing: publishingByYear(items, day, externalArticles),
+    articleCount: articles.length + externalArticles.length,
     publications: items,
     openSource: {
       total: github.mergedPullRequests.total,
@@ -130,7 +163,14 @@ export function buildModel({ config, highlights, snapshot, isovalent, asOf = new
       pinned: github.pinned,
     },
     featured: highlights.featured ?? [],
-    timeline: buildTimeline({ curated: highlights.events, webinars: isovalent.events }, day, config.timeline),
+    elsewhere: {
+      all: elsewhere,
+      shown: selectElsewhere(highlights.elsewhere, config.elsewhere?.rows ?? 6),
+      shownCompact: selectElsewhere(highlights.elsewhere, config.elsewhere?.mobileRows ?? 4),
+    },
+    labs,
+    videos: dated(highlights.videos),
+    timeline: buildTimeline({ curated: highlights.events, webinars }, day, config.timeline),
     credentials: highlights.credentials ?? [],
     highlights,
   };

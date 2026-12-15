@@ -107,6 +107,37 @@ test('publications and achievements list what the data contains', () => {
   for (const award of highlights.awards ?? []) assert.ok(achievements.includes(md(award.title)), award.title);
   for (const { repo } of snapshot.github.mergedPullRequests.repos) assert.ok(achievements.includes(repo), repo);
   for (const event of highlights.events) assert.ok(achievements.includes(md(event.title)), event.title);
+
+  // Everything listed by hand in the highlights file appears on the publications page, linked.
+  for (const lab of highlights.labs) assert.ok(publications.includes(`](${lab.url})`), `lab ${lab.title} is linked`);
+  for (const video of highlights.videos) assert.ok(publications.includes(`](${video.url})`), `video ${video.title} is linked`);
+  for (const entry of highlights.elsewhere) {
+    assert.ok(publications.includes(`](${entry.url})`), `${entry.title} is linked on the publications page`);
+    assert.ok(achievements.includes(`](${entry.url})`), `${entry.title} is linked on the achievements page`);
+  }
+  assert.match(publications, new RegExp(`## Hands-on labs \\(${highlights.labs.length}\\)`));
+  assert.match(publications, new RegExp(`## Videos \\(${highlights.videos.length}\\)`));
+  assert.match(publications, /## Articles on other sites/);
+  assert.match(publications, /## Interviews, podcasts and talks elsewhere/);
+  for (const webinar of highlights.webinars) assert.ok(publications.includes(`](${webinar.url})`), `webinar ${webinar.title} is linked`);
+});
+
+test('the README lists the featured pieces published elsewhere', () => {
+  const region = latestRegion(model);
+  assert.match(region, /\*\*Elsewhere\*\*/);
+  for (const entry of model.elsewhere.shownCompact) assert.ok(region.includes(`](${entry.url})`), entry.title);
+  assert.match(textRegion(model), /\*\*Elsewhere\*\*/);
+});
+
+test('the dashboard grows with the elsewhere section, and copes without it', () => {
+  const heightOf = svg => Number(svg.match(/ height="(\d+)"/)[1]);
+  const without = buildModel({ config, highlights: { ...highlights, elsewhere: [] }, snapshot, isovalent, asOf: ASOF });
+  for (const compact of [false, true]) {
+    const withSection = renderDashboard(model, { compact });
+    const withoutSection = renderDashboard(without, { compact });
+    assertValidSvg(withoutSection, 'without elsewhere');
+    assert.ok(heightOf(withSection) > heightOf(withoutSection) + 150, 'the section adds real height');
+  }
 });
 
 test('the dashboard lists an upcoming webinar even when many past ones exist', () => {

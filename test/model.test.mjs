@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildModel, buildTimeline, dayOf, formatDate, formatRange, publishingByYear } from '../scripts/lib/model.mjs';
+import { buildModel, buildTimeline, dayOf, formatDate, formatMonth, formatRange, publishingByYear, selectElsewhere } from '../scripts/lib/model.mjs';
 
 test('normalises timestamps to UTC days', () => {
   assert.equal(dayOf('2026-12-15'), '2026-12-15');
@@ -18,6 +18,7 @@ test('subtracting months clamps to the end of a shorter month', () => {
 
 test('formats dates and ranges without em dashes', () => {
   assert.equal(formatDate('2026-12-08'), '8 Dec 2026');
+  assert.equal(formatMonth('2026-12-08'), 'Dec 2026');
   assert.equal(formatRange('2027-02-08', '2027-02-12'), '8–12 Feb 2027');
   assert.equal(formatRange('2026-05-31', '2026-06-04'), '31 May to 4 Jun 2026');
   assert.equal(formatRange('2026-12-30', '2027-01-02'), '30 Dec 2026 to 2 Jan 2027');
@@ -73,10 +74,15 @@ test('computes tiles from live data and keeps fixed ones', () => {
       tiles: [
         { source: 'articles', label: 'articles', note: 'since {since}' },
         { source: 'mergedPullRequests', label: 'PRs', note: 'across {repos} repos' },
+        { source: 'labs', label: 'labs', note: 'n' },
         { value: '2', label: 'books', note: 'n' },
       ],
     },
-    highlights: { events: [] },
+    highlights: {
+      events: [],
+      labs: [{ date: '2023-01-01', title: 'A' }, { date: '2024-01-01', title: 'B' }, { date: '2025-01-01', title: 'C' }],
+      elsewhere: [{ date: '2021-05-05', kind: 'article', outlet: 'O', title: 'Written elsewhere' }, { date: '2025-05-05', kind: 'podcast', outlet: 'P', title: 'Spoke elsewhere' }],
+    },
     snapshot: {
       generatedAt: '2026-12-15T12:00:00Z',
       github: { mergedPullRequests: { total: 31, repos: [{ repo: 'a/b', count: 31 }] }, contributions: { total: 1, weeks: [] }, pinned: [] },
@@ -90,6 +96,51 @@ test('computes tiles from live data and keeps fixed ones', () => {
     },
     asOf: '2026-12-15',
   });
-  assert.deepEqual(model.tiles.map(tile => [tile.value, tile.note]), [['2', 'since 2022'], ['31', 'across 1 repos'], ['2', 'n']]);
+  // Two Isovalent articles (a blog post and a brief, not the book or the translation) plus one written elsewhere.
+  assert.deepEqual(model.tiles.map(tile => [tile.value, tile.note]), [['3', 'since 2021'], ['31', 'across 1 repos'], ['3', 'n'], ['2', 'n']]);
+  assert.equal(model.articleCount, 3);
+  assert.equal(model.publishing[0].year, 2021, 'an article elsewhere appears on the publishing chart');
   assert.equal(model.updated, '2026-12-15');
+  assert.deepEqual(model.labs.map(lab => lab.title), ['C', 'B', 'A'], 'labs are listed newest first');
+});
+
+test('an unknown tile source is reported, not silently shown as a number', () => {
+  const build = source => buildModel({
+    config: { login: 'x', name: 'X', topics: [], links: [], isovalent: { author: 'A' }, tiles: [{ source, label: 'l', note: 'n' }] },
+    highlights: {},
+    snapshot: { generatedAt: '2026-01-01T00:00:00Z', github: { mergedPullRequests: { total: 1, repos: [] }, contributions: { total: 0, weeks: [] }, pinned: [] } },
+    isovalent: { items: [], events: [] },
+    asOf: '2026-01-01',
+  });
+  assert.doesNotThrow(() => build('labs'));
+  assert.throws(() => build('stars'), /Unknown tile source "stars"/);
+});
+
+test('the elsewhere list shows featured entries newest first, or the newest when none are featured', () => {
+  const entries = [
+    { date: '2024-01-01', title: 'old featured', featured: true },
+    { date: '2026-01-01', title: 'new unfeatured' },
+    { date: '2025-01-01', title: 'mid featured', featured: true },
+    { date: '2026-06-01', title: 'newest featured', featured: true },
+  ];
+  assert.deepEqual(selectElsewhere(entries, 2).map(entry => entry.title), ['newest featured', 'mid featured']);
+  assert.deepEqual(selectElsewhere(entries.map(({ featured, ...rest }) => rest), 2).map(entry => entry.title), ['newest featured', 'new unfeatured']);
+  assert.deepEqual(selectElsewhere(undefined, 3), []);
+});
+
+test('older webinars listed by hand join the discovered ones without duplicates', () => {
+  const model = buildModel({
+    config: { login: 'x', name: 'X', topics: [], links: [], isovalent: { author: 'A' }, tiles: [] },
+    highlights: {
+      webinars: [
+        { date: '2025-02-25', title: 'By hand', url: 'https://example.com/a' },
+        { date: '2026-01-01', title: 'Also found automatically', url: 'https://example.com/b' },
+      ],
+    },
+    snapshot: { generatedAt: '2026-01-01T00:00:00Z', github: { mergedPullRequests: { total: 1, repos: [] }, contributions: { total: 0, weeks: [] }, pinned: [] } },
+    isovalent: { items: [], events: [{ date: '2026-01-01', title: 'Also found automatically', url: 'https://example.com/b' }] },
+    asOf: '2026-12-15',
+  });
+  const titles = model.timeline.past.filter(event => event.kind === 'webinar').map(event => event.title);
+  assert.deepEqual(titles, ['Also found automatically', 'By hand']);
 });

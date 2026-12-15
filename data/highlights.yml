@@ -1,8 +1,9 @@
 # Things the sites I publish on can't tell the generator: books, courses, labs, conference
-# talks, awards and credentials. Add a line here, push, and the profile rebuilds itself.
+# talks, awards, press and credentials. Add a line here, push, and the profile rebuilds itself.
 #
-# Public facts only. Webinars, blog posts, briefs and reports are discovered automatically
-# from isovalent.com, and GitHub numbers come straight from the GitHub API.
+# Public facts only, and only things with a public link. This repository is public.
+# Blog posts, briefs, reports and recent webinars are discovered automatically from
+# isovalent.com, and GitHub numbers come straight from the GitHub API.
 #
 # House style: British spelling, no em dashes.
 
@@ -33,8 +34,89 @@ featured:
     meta: "Isovalent white paper, Dec 2026"
     url: https://isovalent.com/briefs/an-introduction-to-shirudo/
 
+# Pieces on other people's sites. kind: article (I wrote it) | interview | podcast | talk | video.
+# `featured: true` puts an entry on the dashboard (newest featured first, up to config/profile.yml
+# `elsewhere.rows`); everything is listed on the publications page.
+elsewhere:
+  - date: 2026-11-13
+    kind: podcast
+    outlet: Packet Pushers
+    title: "HN851: Inside the Certified Kubernetes Network Engineer (CKNE) Program"
+    url: https://packetpushers.net/podcasts/heavy-networking/hn851-inside-the-certified-kubernetes-network-engineer-ckne-program/
+    featured: true
+  - date: 2026-04-30
+    kind: interview
+    outlet: Futuriom
+    title: "The Futuriom Q&A: Inside the Benefits of Isovalent with Nico Vibert"
+    url: https://www.futuriom.com/articles/news/the-futuriom-q-a-inside-the-benefits-of-isovalent-with-nico-vibert/2026/04
+    featured: true
+  - date: 2026-02-23
+    kind: interview
+    outlet: Cisco Blogs
+    title: "Extending Infrastructure Fabric: The Journey to Cloud-Native Isovalent Networking"
+    url: https://blogs.cisco.com/datacenter/extending-infrastructure-fabric-the-journey-to-cloud-native-isovalent-networking
+  - date: 2025-09-26
+    kind: article
+    outlet: DZone
+    title: "Networking’s Open Source Era Is Just Getting Started"
+    url: https://dzone.com/articles/open-source-networking-era
+    featured: true
+  - date: 2025-07-28
+    kind: talk
+    outlet: Cisco DevNet
+    title: "Kubernetes Networking and Cilium: Network Engineer's Instruction Manual"
+    url: https://www.youtube.com/watch?v=BD3eKt62JDY
+  - date: 2025-07-18
+    kind: article
+    outlet: ITOps Times
+    title: "From TicketOps to GitOps: What programmability means for network operations"
+    url: https://www.itopstimes.com/itsm/from-ticketops-to-gitops-what-programmability-means-for-network-operations/
+    featured: true
+  - date: 2024-10-16
+    kind: article
+    outlet: The New Stack
+    title: "Cloud Native Networking as Kubernetes Starts Its Second Decade"
+    url: https://thenewstack.io/cloud-native-networking-as-kubernetes-starts-its-second-decade/
+    featured: true
+  - date: 2024-10-15
+    kind: interview
+    outlet: CNCF
+    title: "Interview with Cilium Certified Associate Certification (CCA) creator"
+    url: https://www.cncf.io/blog/2024/10/15/interview-with-cilium-certified-associate-certification-cca-creator/
+    featured: true
+  - date: 2024-07-30
+    kind: interview
+    outlet: DZone
+    title: "How Kubernetes Changed the Networking Model"
+    url: https://dzone.com/articles/how-kubernetes-changed-the-networking-model
+  - date: 2024-06-10
+    kind: video
+    outlet: Cables2Clouds
+    title: "Cloud DeMISTified: Kubernetes Networking with Cilium Demo"
+    url: https://www.youtube.com/watch?v=-0eXstgFMjY
+  - date: 2024-05-29
+    kind: podcast
+    outlet: Cables2Clouds
+    title: "Kubernetes Networking for Network Engineers (C2C034)"
+    url: https://www.cables2clouds.com/2129055/15152709-kubernetes-networking-for-network-engineers-c2c034
+  - date: 2024-04-26
+    kind: interview
+    outlet: VMblog
+    title: "VMblog Expert Interview: Nico Vibert of Isovalent Discusses New eBook: Kubernetes Networking and Cilium for the Network Engineer"
+    url: https://vmblog.com/archive/2024/04/26/vmblog-expert-interview-nico-vibert-of-isovalent-discusses-new-ebook-kubernetes-networking-and-cilium-for-the-network-engineer.aspx
+  - date: 2024-04-23
+    kind: podcast
+    outlet: De Nederlandse Kubernetes Podcast
+    title: "Aflevering 50: Networking Secrets: Exploring eBPF, CNI, and Service Mesh Technology"
+    url: https://www.k8spodcast.nl/afleveringen/aflevering-50-networking-secrets-exploring-ebpf-cni-and-service-mesh-technology
+  - date: 2024-03-18
+    kind: interview
+    outlet: DZone
+    title: "Cilium: The De Facto Kubernetes Networking Layer and Its Exciting Future"
+    url: https://dzone.com/articles/cilium-the-de-facto-kubernetes-networking-layer-an
+
 # Conferences, panels and similar. Dates are ISO (YYYY-MM-DD); `endDate` is optional.
-# Anything dated after today shows up as "Next up" and moves to the past on its own.
+# Anything dated after today shows up as "Upcoming" and moves to the past on its own.
 # `badge` adds a short highlight on the timeline row.
 events:
   - date: 2027-02-08
@@ -57,7 +139,15 @@ events:
   - date: 2026-02-09
     endDate: 2026-02-13
     title: Cisco Live Amsterdam
-    detail: "Life of a Packet in Kubernetes"
+    detail: "Three sessions: Life of a Packet, cloud platform automation and agentic AI with infrastructure-as-code"
+  - date: 2025-02-12
+    title: Cisco Live EMEA, Amsterdam
+    detail: "Introduction to Cilium (BRKCLD-2696), with Raphaël Pinson"
+    url: https://www.ciscolive.com/c/dam/r/ciscolive/emea/docs/2025/pdf/BRKCLD-2696.pdf
+  - date: 2024-03-20
+    title: KubeCon Europe, Paris
+    detail: "A Cilium Introduction: Back to Bee-Sics, with Dan Finneran"
+    url: https://www.youtube.com/watch?v=KZzNm5ntRbo
 
 # Awards and recognition, for the achievements page.
 awards:
@@ -68,17 +158,172 @@ awards:
     title: Cisco Live Distinguished Speaker
     detail: "BRKCLD-2019: Kubernetes in CML, with Colin Lacy"
 
-# Labs I built. They live on Isovalent's site, so they can't be discovered automatically.
+# Webinars older than what isovalent.com's author page lists. Newer ones are found automatically.
+webinars:
+  - date: 2025-02-25
+    title: "Isovalent and Cisco ACI: Best of Both Worlds"
+    url: https://isovalent.com/events/2025-02-25-cisco-better-together-aci/
+  - date: 2024-12-10
+    title: "What’s new with Cilium and Isovalent Enterprise for Cilium 1.16!"
+    url: https://isovalent.com/events/2024-12-10-cilium-116-release/
+  - date: 2024-05-23
+    title: "What’s new with Isovalent Enterprise for Cilium 1.15"
+    url: https://isovalent.com/events/2024-05-23-cilium-115-webinar/
+
+# Hands-on labs I built. They live on Isovalent's site and aren't tagged with an author, so they're listed here.
+# The number of entries feeds the "hands-on labs" tile.
 labs:
-  - title: Connecting and Securing MCP Servers on Kubernetes
-    detail: "Run MCP servers on Kubernetes, then connect, observe and secure them with Cilium, Hubble and Tetragon"
+  - date: 2026-12-09
+    title: CKNE Mock Exams
+    detail: "Two practice exams in the style of the CNCF Certified Kubernetes Networking Engineer exam"
+    url: https://isovalent.com/events/2026-ckne-workshops/
+  - date: 2026-10-15
+    title: Connecting and Securing MCP Servers on Kubernetes
+    detail: "Observe and secure Model Context Protocol (MCP) servers on Kubernetes with Cilium, Hubble and Tetragon"
     url: https://isovalent.com/labs/cilium-mcp/
-  - title: Securing OpenClaw with Tetragon
+  - date: 2026-07-01
+    title: "Cilium Gateway API: External Authentication"
+    detail: "Add SSO and JWT-based authentication to your services using Gateway API"
+    url: https://isovalent.com/labs/cilium-gateway-api-external-auth/
+  - date: 2026-06-16
+    title: Securing OpenClaw with Tetragon
     detail: "When your AI assistant goes rogue, eBPF saves the day"
     url: https://isovalent.com/labs/tetragon-openclaw/
-  - title: Gateway API External Auth
-    detail: "External authentication on Cilium Gateway API with oauth2-proxy, Authelia and Keycloak"
-    url: https://isovalent.com/labs/cilium-gateway-api-external-auth/
+  - date: 2025-01-13
+    title: Cilium IPAM
+    detail: "How Cilium manages IP addresses in tunnel and direct routing modes, from simple to advanced setups"
+    url: https://isovalent.com/labs/cilium-ipam/
+  - date: 2024-09-20
+    title: Cilium Traffic Optimization
+    detail: "Node-local traffic optimization with Cilium's Local Redirect Policies"
+    url: https://isovalent.com/labs/cilium-traffic-optimization/
+  - date: 2023-12-13
+    title: Cilium LoadBalancer IPAM and L2 Service Announcement
+    detail: "LB-IPAM and L2 service announcement"
+    url: https://isovalent.com/labs/cilium-lb-ipam-l2-announcements/
+  - date: 2023-11-02
+    title: "Discovery: Cloud Network Engineer"
+    detail: "A 15-minute hands-on intro to Cilium's key networking features"
+    url: https://isovalent.com/labs/discovery-cloud-network-engineer/
+  - date: 2023-09-29
+    title: BIG TCP on Cilium
+    detail: "Boost network performance with BIG TCP support for IPv4 and IPv6"
+    url: https://isovalent.com/labs/cilium-big-tcp/
+  - date: 2023-08-23
+    title: Learning eBPF Tutorial
+    detail: "Hands-on lab for Liz Rice's tutorial, Getting Started with eBPF"
+    url: https://isovalent.com/labs/ebpf-tutorial/
+  - date: 2023-04-21
+    title: Advanced Gateway API Use Cases
+    detail: "Advanced use cases for Cilium's Gateway API"
+    url: https://isovalent.com/labs/cilium-gateway-api-advanced/
+  - date: 2023-04-13
+    title: Migrating from Flannel
+    detail: "Safely migrate a cluster to Cilium"
+    url: https://isovalent.com/labs/cilium-migrating-from-flannel/
+  - date: 2023-02-14
+    title: Cilium IPv6 Networking and Observability
+    detail: "Install and operate IPv6 with Cilium and Hubble"
+    url: https://isovalent.com/labs/cilium-ipv6/
+  - date: 2023-01-18
+    title: SCTP on Cilium
+    detail: "How Cilium transports, secures and visualises SCTP flows"
+    url: https://isovalent.com/labs/cilium-sctp/
+  - date: 2023-01-17
+    title: Cilium LoadBalancer IPAM and BGP Service Advertisement
+    detail: "LB-IPAM and BGP LoadBalancer service advertisement"
+    url: https://isovalent.com/labs/cilium-lb-ipam-bgp/
+  - date: 2022-12-02
+    title: BGP on Cilium
+    detail: "Connect your Cilium-managed nodes to your datacentre network using BGP"
+    url: https://isovalent.com/labs/cilium-bgp/
+  - date: 2022-11-24
+    title: Cilium Transparent Encryption with IPSec and WireGuard
+    detail: "Cilium's two options to encrypt traffic: IPsec and WireGuard"
+    url: https://isovalent.com/labs/cilium-transparent-encryption-with-ipsec-and-wireguard/
+  - date: 2022-11-22
+    title: Cilium Gateway API
+    detail: "Introduction and first steps with Cilium Gateway API"
+    url: https://isovalent.com/labs/cilium-gateway-api/
+
+# Short demo videos and recordings I made or presented.
+videos:
+  - date: 2026-12-08
+    title: "Isovalent Networking for Kubernetes 1.20: Egress Gateway HA Upstream Readiness"
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=AZEpCRZ2_DI
+  - date: 2026-12-08
+    title: "Isovalent Networking for Kubernetes 1.20: Egress Gateway HA for IPv6"
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=h4LfWwPoMzE
+  - date: 2026-12-08
+    title: "Isovalent Networking for Kubernetes 1.20: BGP TCP-AO and Hitless Key Rotation"
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=Cgi1BF4raJk
+  - date: 2026-12-08
+    title: "Isovalent Networking for Kubernetes 1.20: Automatic netkit Datapath Selection"
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=0OdjmoOiL04
+  - date: 2026-12-02
+    title: An Introduction to Shirudo
+    channel: Shirudo
+    url: https://www.youtube.com/watch?v=oal9z03Dqro
+  - date: 2023-10-06
+    title: Layer 2 Announcements with Cilium
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=SmAKlK37KeU
+  - date: 2023-10-04
+    title: Mutual Authentication with Cilium
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=tE9U1gNWzqs
+  - date: 2023-08-25
+    title: BIG TCP Over IPv4 With Cilium
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=YLmu_m80_S8
+  - date: 2023-07-31
+    title: "Cilium 1.14 Feature: TLS Passthrough with the Cilium Gateway API"
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=2qfDWu-v8RE
+  - date: 2023-07-27
+    title: "Cilium 1.14 Feature: eBGP Multihop"
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=4PBEnBsW9I0
+  - date: 2023-07-24
+    title: "Cilium 1.14 Feature: Envoy as a Daemonset"
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=YqcDQuvQW84
+  - date: 2023-07-19
+    title: "WireGuard Improvement in 1.14: Support for L7 Policies"
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=JFBgL5tiV2w
+  - date: 2023-07-11
+    title: Cilium Custom BGP Timers
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=SHY4-6DYYAQ
+  - date: 2023-07-07
+    title: Cilium BGP Graceful Restart
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=6sd8pVBX1Hk
+  - date: 2023-03-29
+    title: "Cilium Gateway API: Cross-Namespace Routing"
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=QMpXjjb9UyM
+  - date: 2023-03-27
+    title: "Back to Basics: Hubble UI"
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=M0hZRvF8CpQ
+  - date: 2023-03-24
+    title: "Back to Basics: L7 Flow Visibility"
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=PHLEzz48R-c
+  - date: 2023-03-06
+    title: Gateway API TLS Termination
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=HtikxeCn4ug
+  - date: 2023-03-01
+    title: "Cilium Gateway API: HTTP Header Modifier"
+    channel: Isovalent
+    url: https://www.youtube.com/watch?v=IGQyt4noFVg
 
 courses:
   - title: "Cilium Essential Training: Hands-On Kubernetes Networking with eBPF"
@@ -92,12 +337,6 @@ books:
   - title: "Certified Kubernetes Networking Engineer (CKNE) Study Guide"
     detail: "O'Reilly Early Release. With Dean Lewis and Raphaël Pinson"
     url: https://www.oreilly.com/library/view/certified-kubernetes-networking/0642572383350/
-
-podcasts:
-  - date: 2026-11-13
-    title: "Heavy Networking 851: Inside the Certified Kubernetes Network Engineer (CKNE) Program"
-    detail: "Packet Pushers"
-    url: https://packetpushers.net/podcasts/heavy-networking/hn851-inside-the-certified-kubernetes-network-engineer-ckne-program/
 
 # Chips at the foot of the dashboard.
 credentials:

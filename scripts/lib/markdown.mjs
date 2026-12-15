@@ -1,5 +1,6 @@
-import { formatDate, formatRange, number } from './model.mjs';
+import { formatDate, formatMonth, formatRange, number } from './model.mjs';
 import { escapeXml } from './svg-kit.mjs';
+import { KINDS } from './theme.mjs';
 
 const TYPE_LABELS = { blog: 'Blog', brief: 'Brief', report: 'Report', book: 'Book' };
 
@@ -9,6 +10,9 @@ export const md = text => String(text).replace(/\s+/g, ' ').trim().replace(/([\\
 const safeUrl = url => String(url).trim().replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29');
 
 const link = (title, url) => (url ? `[${md(title)}](${safeUrl(url)})` : md(title));
+
+/** "Oct 2024 · [Title](url) · The New Stack · article". */
+const elsewhereLine = entry => `- ${formatMonth(entry.date)} · ${link(entry.title, entry.url)} · ${md(entry.outlet)} · ${(KINDS[entry.kind]?.label ?? entry.kind).toLowerCase()}`;
 
 const coAuthors = (item, author) => {
   const others = item.authors.filter(name => name !== author);
@@ -58,6 +62,13 @@ export function latestRegion(model) {
   }
   lines.push('', `[Everything I have published](./PUBLICATIONS.md) · [Awards, talks and credentials](./ACHIEVEMENTS.md)`);
 
+  if (model.elsewhere.shownCompact.length) {
+    lines.push('', '**Elsewhere**', '');
+    for (const entry of model.elsewhere.shownCompact) {
+      lines.push(`- ${link(entry.title, entry.url)} · ${md(entry.outlet)}, ${formatMonth(entry.date)} (${(KINDS[entry.kind]?.label ?? entry.kind).toLowerCase()})`);
+    }
+  }
+
   const upcoming = model.timeline.upcoming;
   if (upcoming.length) {
     lines.push('', '**Coming up**', '');
@@ -82,6 +93,11 @@ export function textRegion(model) {
   lines.push(`${number(model.openSource.total)} merged pull requests in ${model.openSource.repos.length} public repositories, most of them in ${repos.map(r => `${r.repo} (${r.count})`).join(', ')}.`);
   lines.push(`${number(model.openSource.contributions.total)} GitHub contributions in the past year.`);
 
+  lines.push('', '**Elsewhere**', '');
+  for (const entry of model.elsewhere.shown) {
+    lines.push(`- ${formatMonth(entry.date)} · ${link(entry.title, entry.url)} · ${md(entry.outlet)} · ${(KINDS[entry.kind]?.label ?? entry.kind).toLowerCase()}`);
+  }
+
   lines.push('', '**On stage**', '');
   for (const event of model.timeline.rows) {
     const extra = event.badge ? ` · ${event.badge}` : '';
@@ -104,12 +120,13 @@ function byYear(items) {
 export function renderPublications(model, author) {
   const { highlights, publications } = model;
   const real = publications.filter(item => !item.translation);
+  const intro = `Blog posts, briefs, reports, books and recent webinars are discovered automatically from [my Isovalent author page](https://isovalent.com/authors/nico-vibert/). Courses, labs, videos, articles and interviews on other sites come from [data/highlights.yml](./data/highlights.yml).`;
   const lines = [
     '# Publications',
     '',
     `Everything I have written, published or built, kept up to date by a [workflow](./.github/workflows/update-profile.yml). Last data refresh: ${formatDate(model.updated)}.`,
     '',
-    `Blog posts, briefs, reports and books are discovered automatically from [my Isovalent author page](https://isovalent.com/authors/nico-vibert/). Courses, labs and podcasts come from [data/highlights.yml](./data/highlights.yml).`,
+    intro,
     '',
   ];
 
@@ -125,8 +142,8 @@ export function renderPublications(model, author) {
   if (highlights.courses?.length) {
     lines.push('## Courses', '', ...highlights.courses.map(course => `- ${link(course.title, course.url)} · ${md(course.detail)}`), '');
   }
-  if (highlights.labs?.length) {
-    lines.push('## Hands-on labs', '', ...highlights.labs.map(lab => `- ${link(lab.title, lab.url)} · ${md(lab.detail)}`), '');
+  if (model.labs.length) {
+    lines.push(`## Hands-on labs (${model.labs.length})`, '', ...model.labs.map(lab => `- ${formatMonth(lab.date)} · ${link(lab.title, lab.url)} · ${md(lab.detail)}`), '');
   }
 
   const papers = real.filter(item => item.type === 'brief' || item.type === 'report');
@@ -138,13 +155,22 @@ export function renderPublications(model, author) {
     lines.push(`### ${year}`, '', ...items.map(item => `- ${formatDate(item.date)} · ${link(item.title, item.url)}${coAuthors(item, author)}`), '');
   }
 
+  const written = model.elsewhere.all.filter(entry => entry.kind === 'article');
+  const talked = model.elsewhere.all.filter(entry => entry.kind !== 'article');
+  if (written.length) {
+    lines.push(`## Articles on other sites (${written.length})`, '', ...written.map(elsewhereLine), '');
+  }
+  if (talked.length) {
+    lines.push('## Interviews, podcasts and talks elsewhere', '', ...talked.map(elsewhereLine), '');
+  }
+
   const webinars = model.timeline.past.concat(model.timeline.upcoming).filter(event => event.kind === 'webinar')
     .sort((a, b) => b.date.localeCompare(a.date));
   if (webinars.length) {
     lines.push('## Webinars and workshops', '', ...webinars.map(event => `- ${formatDate(event.date)} · ${link(event.title, event.url)}`), '');
   }
-  if (highlights.podcasts?.length) {
-    lines.push('## Podcasts', '', ...highlights.podcasts.map(item => `- ${formatDate(item.date)} · ${link(item.title, item.url)} · ${md(item.detail)}`), '');
+  if (model.videos.length) {
+    lines.push(`## Videos (${model.videos.length})`, '', ...model.videos.map(video => `- ${formatDate(video.date)} · ${link(video.title, video.url)} · ${md(video.channel)}`), '');
   }
   return `${lines.join('\n').trimEnd()}\n`;
 }
@@ -179,6 +205,10 @@ export function renderAchievements(model) {
   }
 
   lines.push('## Credentials', '', ...model.credentials.map(item => `- ${item.label}`), '');
+
+  if (model.elsewhere.all.length) {
+    lines.push('## In print, on air and on other sites', '', ...model.elsewhere.all.map(elsewhereLine), '');
+  }
 
   const { openSource } = model;
   lines.push('## Open source (live)', '', `${number(openSource.total)} pull requests merged into other people's public repositories:`, '');

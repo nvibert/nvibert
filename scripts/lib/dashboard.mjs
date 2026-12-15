@@ -1,6 +1,6 @@
 import { honeycomb } from './art.mjs';
 import { publishingChart, weeklyBars } from './charts.mjs';
-import { formatDate, formatRange, number } from './model.mjs';
+import { formatDate, formatMonth, formatRange, number } from './model.mjs';
 import { escapeXml, glyph, hasGlyph, icon, line, rect } from './svg-kit.mjs';
 import { KINDS, THEMES } from './theme.mjs';
 import { Typesetter, round } from './typeset.mjs';
@@ -96,8 +96,10 @@ function hero(ctx) {
 function tiles(ctx) {
   const { ts, palette, M, inner, compact, model } = ctx;
   const columns = compact ? 2 : model.tiles.length;
-  const gap = 12;
+  const dense = columns > 5;
+  const gap = dense ? 10 : 12;
   const height = 152;
+  const pad = dense ? 15 : 18;
   const rows = Math.ceil(model.tiles.length / columns);
   const parts = [];
   model.tiles.forEach((tile, i) => {
@@ -108,17 +110,19 @@ function tiles(ctx) {
     const x = M + (spansRow ? 0 : column * (width + gap));
     const y = row * (height + gap);
     const colorName = TILE_COLORS[i % TILE_COLORS.length];
-    const textWidth = width - 36;
+    const textWidth = width - 2 * pad;
     parts.push(rect(x, y, width, height, { radius: 20, fill: palette.card }));
     if (tile.icon && hasGlyph(tile.icon)) {
-      parts.push(`<circle cx="${round(x + width - 32, 1)}" cy="${y + 28}" r="14" fill="${palette[colorName]}" opacity=".17"/>`);
-      parts.push(glyph(tile.icon, x + width - 32 - 8, y + 28 - 8, 16, palette[`${colorName}Ink`]));
+      parts.push(`<circle cx="${round(x + width - pad - 14, 1)}" cy="${y + 28}" r="14" fill="${palette[colorName]}" opacity=".17"/>`);
+      parts.push(glyph(tile.icon, x + width - pad - 14 - 8, y + 28 - 8, 16, palette[`${colorName}Ink`]));
     }
-    parts.push(ts.text(tile.value, x + 18, y + 78, { face: 'extrabold', size: compact ? 40 : 40, tracking: -1.4, fill: palette.ink }));
-    ts.wrap(tile.label, textWidth, { face: 'semibold', size: 14.5, maxLines: 2 }).forEach((text, n) => {
-      parts.push(ts.text(text, x + 18, y + 100 + n * 18, { face: 'semibold', size: 14.5, fill: palette.ink }));
+    const valueSize = dense ? 34 : 40;
+    parts.push(ts.text(tile.value, x + pad, y + 78, { face: 'extrabold', size: valueSize, tracking: -1.4, fill: palette.ink }));
+    const labelSize = dense ? 13.5 : 14.5;
+    ts.wrap(tile.label, textWidth, { face: 'semibold', size: labelSize, maxLines: 2 }).forEach((text, n) => {
+      parts.push(ts.text(text, x + pad, y + 100 + n * 18, { face: 'semibold', size: labelSize, fill: palette.ink }));
     });
-    parts.push(ts.text(ts.truncate(tile.note, textWidth, { size: 12.5 }), x + 18, y + height - 16, { size: 12.5, fill: palette.muted }));
+    parts.push(ts.text(ts.truncate(tile.note, textWidth, { size: 12 }), x + pad, y + height - 16, { size: 12, fill: palette.muted }));
   });
   return { h: rows * (height + gap) - gap, body: parts.join('') };
 }
@@ -140,7 +144,7 @@ function publishingCard(ctx, x, y, width, height) {
   }));
   const legendY = y + height - 26;
   let cursor = x + pad;
-  for (const [label, color] of [['Blog posts', palette.blue], ['Briefs, reports and books', palette.honey]]) {
+  for (const [label, color] of [['Blog posts and articles', palette.blue], ['Briefs, reports and books', palette.honey]]) {
     parts.push(rect(cursor, legendY - 10, 12, 12, { radius: 4, fill: color }));
     parts.push(ts.text(label, cursor + 19, legendY + 1, { size: 13, fill: palette.muted }));
     cursor += 19 + ts.measure(label, { size: 13 }) + 22;
@@ -230,6 +234,35 @@ function work(ctx) {
     parts.push(ts.text(ts.truncate(item.meta, width - 36, { size: 13 }), x + 18, y + height - 16, { size: 13, fill: palette.muted }));
   });
   const rows = Math.ceil(model.featured.length / columns);
+  return { h: head.h + rows * (height + gap) - gap, body: parts.join('') };
+}
+
+function elsewhere(ctx) {
+  const { ts, palette, M, inner, compact, model } = ctx;
+  const entries = compact ? model.elsewhere.shownCompact : model.elsewhere.shown;
+  if (!entries.length) return { h: 0, body: '' };
+  const head = heading(ctx, 'Elsewhere', 'Articles I wrote, plus interviews and podcasts');
+  const columns = compact ? 1 : 2;
+  const gap = 12;
+  const width = (inner - gap * (columns - 1)) / columns;
+  const height = 98;
+  const parts = [head.body];
+  entries.forEach((entry, i) => {
+    const kind = KINDS[entry.kind] ?? KINDS.article;
+    const x = M + (i % columns) * (width + gap);
+    const y = head.h + Math.floor(i / columns) * (height + gap);
+    parts.push(rect(x, y, width, height, { radius: 20, fill: palette.card }));
+    const chipWidth = ts.measure(kind.label, { face: 'bold', size: 11, tracking: 1 }) + 20;
+    parts.push(rect(x + 18, y + 16, chipWidth, 24, { radius: 12, fill: palette[kind.color], opacity: 0.18 }));
+    parts.push(ts.text(kind.label, x + 28, y + 32.5, { face: 'bold', size: 11, tracking: 1, fill: palette[kind.ink] }));
+    const where = `${entry.outlet} · ${formatMonth(entry.date)}`;
+    const whereWidth = width - 36 - chipWidth - 14;
+    parts.push(ts.text(ts.truncate(where, whereWidth, { size: 12.5 }), x + width - 18, y + 32, { anchor: 'end', size: 12.5, fill: palette.muted }));
+    ts.wrap(entry.title, width - 36, { face: 'bold', size: 15.5, maxLines: 2 }).forEach((text, n) => {
+      parts.push(ts.text(text, x + 18, y + 64 + n * 20, { face: 'bold', size: 15.5, tracking: -0.15, fill: palette.ink }));
+    });
+  });
+  const rows = Math.ceil(entries.length / columns);
   return { h: head.h + rows * (height + gap) - gap, body: parts.join('') };
 }
 
@@ -327,7 +360,7 @@ function description(model) {
 
 export function renderDashboard(model, { compact = false, theme = 'light' } = {}) {
   const ctx = makeContext(model, { compact, theme });
-  const blocks = [hero, tiles, charts, work, stage, credentials, footer];
+  const blocks = [hero, tiles, charts, work, elsewhere, stage, credentials, footer];
   const placed = [];
   let y = 0;
   for (const block of blocks) {

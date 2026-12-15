@@ -2,7 +2,7 @@
 
 Everything I have written, published or built, kept up to date by a [workflow](./.github/workflows/update-profile.yml). Last data refresh: 15 Dec 2026.
 
-Blog posts, briefs, reports and books are discovered automatically from [my Isovalent author page](https://isovalent.com/authors/nico-vibert/). Courses, labs and podcasts come from [data/highlights.yml](./data/highlights.yml).
+Blog posts, briefs, reports, books and recent webinars are discovered automatically from [my Isovalent author page](https://isovalent.com/authors/nico-vibert/). Courses, labs, videos, articles and interviews on other sites come from [data/highlights.yml](./data/highlights.yml).
 
 ## Books
 
@@ -16,11 +16,26 @@ Blog posts, briefs, reports and books are discovered automatically from [my Isov
 - [Cilium Essential Training: Hands-On Kubernetes Networking with eBPF](https://www.linkedin.com/learning/cilium-essential-training-hands-on-kubernetes-networking-with-ebpf-57337523) · LinkedIn Learning, 2026. 3,000+ learners, rated 4.8+
 - [eBPF Essentials: Build and Run Your First eBPF Program](https://www.linkedin.com/learning/ebpf-essentials-build-and-run-your-first-ebpf-program) · LinkedIn Learning, 2026
 
-## Hands-on labs
+## Hands-on labs (18)
 
-- [Connecting and Securing MCP Servers on Kubernetes](https://isovalent.com/labs/cilium-mcp/) · Run MCP servers on Kubernetes, then connect, observe and secure them with Cilium, Hubble and Tetragon
-- [Securing OpenClaw with Tetragon](https://isovalent.com/labs/tetragon-openclaw/) · When your AI assistant goes rogue, eBPF saves the day
-- [Gateway API External Auth](https://isovalent.com/labs/cilium-gateway-api-external-auth/) · External authentication on Cilium Gateway API with oauth2-proxy, Authelia and Keycloak
+- Dec 2026 · [CKNE Mock Exams](https://isovalent.com/events/2026-ckne-workshops/) · Two practice exams in the style of the CNCF Certified Kubernetes Networking Engineer exam
+- Oct 2026 · [Connecting and Securing MCP Servers on Kubernetes](https://isovalent.com/labs/cilium-mcp/) · Observe and secure Model Context Protocol (MCP) servers on Kubernetes with Cilium, Hubble and Tetragon
+- Jul 2026 · [Cilium Gateway API: External Authentication](https://isovalent.com/labs/cilium-gateway-api-external-auth/) · Add SSO and JWT-based authentication to your services using Gateway API
+- Jun 2026 · [Securing OpenClaw with Tetragon](https://isovalent.com/labs/tetragon-openclaw/) · When your AI assistant goes rogue, eBPF saves the day
+- Jan 2025 · [Cilium IPAM](https://isovalent.com/labs/cilium-ipam/) · How Cilium manages IP addresses in tunnel and direct routing modes, from simple to advanced setups
+- Sep 2024 · [Cilium Traffic Optimization](https://isovalent.com/labs/cilium-traffic-optimization/) · Node-local traffic optimization with Cilium's Local Redirect Policies
+- Dec 2023 · [Cilium LoadBalancer IPAM and L2 Service Announcement](https://isovalent.com/labs/cilium-lb-ipam-l2-announcements/) · LB-IPAM and L2 service announcement
+- Nov 2023 · [Discovery: Cloud Network Engineer](https://isovalent.com/labs/discovery-cloud-network-engineer/) · A 15-minute hands-on intro to Cilium's key networking features
+- Sep 2023 · [BIG TCP on Cilium](https://isovalent.com/labs/cilium-big-tcp/) · Boost network performance with BIG TCP support for IPv4 and IPv6
+- Aug 2023 · [Learning eBPF Tutorial](https://isovalent.com/labs/ebpf-tutorial/) · Hands-on lab for Liz Rice's tutorial, Getting Started with eBPF
+- Apr 2023 · [Advanced Gateway API Use Cases](https://isovalent.com/labs/cilium-gateway-api-advanced/) · Advanced use cases for Cilium's Gateway API
+- Apr 2023 · [Migrating from Flannel](https://isovalent.com/labs/cilium-migrating-from-flannel/) · Safely migrate a cluster to Cilium
+- Feb 2023 · [Cilium IPv6 Networking and Observability](https://isovalent.com/labs/cilium-ipv6/) · Install and operate IPv6 with Cilium and Hubble
+- Jan 2023 · [SCTP on Cilium](https://isovalent.com/labs/cilium-sctp/) · How Cilium transports, secures and visualises SCTP flows
+- Jan 2023 · [Cilium LoadBalancer IPAM and BGP Service Advertisement](https://isovalent.com/labs/cilium-lb-ipam-bgp/) · LB-IPAM and BGP LoadBalancer service advertisement
+- Dec 2022 · [BGP on Cilium](https://isovalent.com/labs/cilium-bgp/) · Connect your Cilium-managed nodes to your datacentre network using BGP
+- Nov 2022 · [Cilium Transparent Encryption with IPSec and WireGuard](https://isovalent.com/labs/cilium-transparent-encryption-with-ipsec-and-wireguard/) · Cilium's two options to encrypt traffic: IPsec and WireGuard
+- Nov 2022 · [Cilium Gateway API](https://isovalent.com/labs/cilium-gateway-api/) · Introduction and first steps with Cilium Gateway API
 
 ## Reports, briefs and white papers
 
@@ -96,6 +111,26 @@ Blog posts, briefs, reports and books are discovered automatically from [my Isov
 - 30 Aug 2022 · [Addressing Bandwidth Exhaustion with Cilium Bandwidth Manager](https://isovalent.com/blog/post/addressing-bandwidth-exhaustion-with-cilium-bandwidth-manager/)
 - 16 Jun 2022 · [KubeCon Europe 2022 Wrap-Up](https://isovalent.com/blog/post/kubecon-europe-2022-wrap-up/)
 
+## Articles on other sites (3)
+
+- Sep 2025 · [Networking’s Open Source Era Is Just Getting Started](https://dzone.com/articles/open-source-networking-era) · DZone · article
+- Jul 2025 · [From TicketOps to GitOps: What programmability means for network operations](https://www.itopstimes.com/itsm/from-ticketops-to-gitops-what-programmability-means-for-network-operations/) · ITOps Times · article
+- Oct 2024 · [Cloud Native Networking as Kubernetes Starts Its Second Decade](https://thenewstack.io/cloud-native-networking-as-kubernetes-starts-its-second-decade/) · The New Stack · article
+
+## Interviews, podcasts and talks elsewhere
+
+- Nov 2026 · [HN851: Inside the Certified Kubernetes Network Engineer (CKNE) Program](https://packetpushers.net/podcasts/heavy-networking/hn851-inside-the-certified-kubernetes-network-engineer-ckne-program/) · Packet Pushers · podcast
+- Apr 2026 · [The Futuriom Q&A: Inside the Benefits of Isovalent with Nico Vibert](https://www.futuriom.com/articles/news/the-futuriom-q-a-inside-the-benefits-of-isovalent-with-nico-vibert/2026/04) · Futuriom · interview
+- Feb 2026 · [Extending Infrastructure Fabric: The Journey to Cloud-Native Isovalent Networking](https://blogs.cisco.com/datacenter/extending-infrastructure-fabric-the-journey-to-cloud-native-isovalent-networking) · Cisco Blogs · interview
+- Jul 2025 · [Kubernetes Networking and Cilium: Network Engineer's Instruction Manual](https://www.youtube.com/watch?v=BD3eKt62JDY) · Cisco DevNet · talk
+- Oct 2024 · [Interview with Cilium Certified Associate Certification (CCA) creator](https://www.cncf.io/blog/2024/10/15/interview-with-cilium-certified-associate-certification-cca-creator/) · CNCF · interview
+- Jul 2024 · [How Kubernetes Changed the Networking Model](https://dzone.com/articles/how-kubernetes-changed-the-networking-model) · DZone · interview
+- Jun 2024 · [Cloud DeMISTified: Kubernetes Networking with Cilium Demo](https://www.youtube.com/watch?v=-0eXstgFMjY) · Cables2Clouds · video
+- May 2024 · [Kubernetes Networking for Network Engineers (C2C034)](https://www.cables2clouds.com/2129055/15152709-kubernetes-networking-for-network-engineers-c2c034) · Cables2Clouds · podcast
+- Apr 2024 · [VMblog Expert Interview: Nico Vibert of Isovalent Discusses New eBook: Kubernetes Networking and Cilium for the Network Engineer](https://vmblog.com/archive/2024/04/26/vmblog-expert-interview-nico-vibert-of-isovalent-discusses-new-ebook-kubernetes-networking-and-cilium-for-the-network-engineer.aspx) · VMblog · interview
+- Apr 2024 · [Aflevering 50: Networking Secrets: Exploring eBPF, CNI, and Service Mesh Technology](https://www.k8spodcast.nl/afleveringen/aflevering-50-networking-secrets-exploring-ebpf-cni-and-service-mesh-technology) · De Nederlandse Kubernetes Podcast · podcast
+- Mar 2024 · [Cilium: The De Facto Kubernetes Networking Layer and Its Exciting Future](https://dzone.com/articles/cilium-the-de-facto-kubernetes-networking-layer-an) · DZone · interview
+
 ## Webinars and workshops
 
 - 15 Dec 2026 · [Get CKNE-ready with the Isovalent CKNE Mock Exams](https://isovalent.com/events/2026-ckne-workshops/)
@@ -105,7 +140,28 @@ Blog posts, briefs, reports and books are discovered automatically from [my Isov
 - 21 Jul 2026 · [Security Summer School: Session 1](https://isovalent.com/events/2026-summer-school-session1/)
 - 9 Apr 2026 · [Cilium Up & Running: Live Book Circle with the Authors](https://isovalent.com/events/2026-04-09-up-and-running-bookcircle/)
 - 16 Sep 2025 · [Stop Hoarding Networking Tools: Declutter Your Cluster with the Isovalent Platform](https://isovalent.com/events/2025-09-16-cluster-declutter-webinar/)
+- 25 Feb 2025 · [Isovalent and Cisco ACI: Best of Both Worlds](https://isovalent.com/events/2025-02-25-cisco-better-together-aci/)
+- 10 Dec 2024 · [What’s new with Cilium and Isovalent Enterprise for Cilium 1.16!](https://isovalent.com/events/2024-12-10-cilium-116-release/)
+- 23 May 2024 · [What’s new with Isovalent Enterprise for Cilium 1.15](https://isovalent.com/events/2024-05-23-cilium-115-webinar/)
 
-## Podcasts
+## Videos (19)
 
-- 13 Nov 2026 · [Heavy Networking 851: Inside the Certified Kubernetes Network Engineer (CKNE) Program](https://packetpushers.net/podcasts/heavy-networking/hn851-inside-the-certified-kubernetes-network-engineer-ckne-program/) · Packet Pushers
+- 8 Dec 2026 · [Isovalent Networking for Kubernetes 1.20: Egress Gateway HA Upstream Readiness](https://www.youtube.com/watch?v=AZEpCRZ2_DI) · Isovalent
+- 8 Dec 2026 · [Isovalent Networking for Kubernetes 1.20: Egress Gateway HA for IPv6](https://www.youtube.com/watch?v=h4LfWwPoMzE) · Isovalent
+- 8 Dec 2026 · [Isovalent Networking for Kubernetes 1.20: BGP TCP-AO and Hitless Key Rotation](https://www.youtube.com/watch?v=Cgi1BF4raJk) · Isovalent
+- 8 Dec 2026 · [Isovalent Networking for Kubernetes 1.20: Automatic netkit Datapath Selection](https://www.youtube.com/watch?v=0OdjmoOiL04) · Isovalent
+- 2 Dec 2026 · [An Introduction to Shirudo](https://www.youtube.com/watch?v=oal9z03Dqro) · Shirudo
+- 6 Oct 2023 · [Layer 2 Announcements with Cilium](https://www.youtube.com/watch?v=SmAKlK37KeU) · Isovalent
+- 4 Oct 2023 · [Mutual Authentication with Cilium](https://www.youtube.com/watch?v=tE9U1gNWzqs) · Isovalent
+- 25 Aug 2023 · [BIG TCP Over IPv4 With Cilium](https://www.youtube.com/watch?v=YLmu_m80_S8) · Isovalent
+- 31 Jul 2023 · [Cilium 1.14 Feature: TLS Passthrough with the Cilium Gateway API](https://www.youtube.com/watch?v=2qfDWu-v8RE) · Isovalent
+- 27 Jul 2023 · [Cilium 1.14 Feature: eBGP Multihop](https://www.youtube.com/watch?v=4PBEnBsW9I0) · Isovalent
+- 24 Jul 2023 · [Cilium 1.14 Feature: Envoy as a Daemonset](https://www.youtube.com/watch?v=YqcDQuvQW84) · Isovalent
+- 19 Jul 2023 · [WireGuard Improvement in 1.14: Support for L7 Policies](https://www.youtube.com/watch?v=JFBgL5tiV2w) · Isovalent
+- 11 Jul 2023 · [Cilium Custom BGP Timers](https://www.youtube.com/watch?v=SHY4-6DYYAQ) · Isovalent
+- 7 Jul 2023 · [Cilium BGP Graceful Restart](https://www.youtube.com/watch?v=6sd8pVBX1Hk) · Isovalent
+- 29 Mar 2023 · [Cilium Gateway API: Cross-Namespace Routing](https://www.youtube.com/watch?v=QMpXjjb9UyM) · Isovalent
+- 27 Mar 2023 · [Back to Basics: Hubble UI](https://www.youtube.com/watch?v=M0hZRvF8CpQ) · Isovalent
+- 24 Mar 2023 · [Back to Basics: L7 Flow Visibility](https://www.youtube.com/watch?v=PHLEzz48R-c) · Isovalent
+- 6 Mar 2023 · [Gateway API TLS Termination](https://www.youtube.com/watch?v=HtikxeCn4ug) · Isovalent
+- 1 Mar 2023 · [Cilium Gateway API: HTTP Header Modifier](https://www.youtube.com/watch?v=IGQyt4noFVg) · Isovalent

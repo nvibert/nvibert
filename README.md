@@ -2,13 +2,13 @@
 <a href="./PUBLICATIONS.md#gh-light-mode-only">
 <picture>
   <source media="(max-width: 620px), (min-width: 768px) and (max-width: 1023px)" srcset="./assets/profile-mobile.svg" />
-  <img src="./assets/profile.svg" alt="Nico Vibert. Making cloud-native networking approachable. 54 articles and reports, 31 merged open-source PRs, 2 O&apos;Reilly books, 3,000+ LinkedIn Learning learners, 3× Distinguished Speaker awards. The links and numbers are repeated as text below." width="100%" />
+  <img src="./assets/profile.svg" alt="Nico Vibert. Making cloud-native networking approachable. 57 articles and reports, 31 merged open-source PRs, 18 hands-on labs, 2 O&apos;Reilly books, 3,000+ LinkedIn Learning learners, 3× Distinguished Speaker awards. The links and numbers are repeated as text below." width="100%" />
 </picture>
 </a>
 <a href="./PUBLICATIONS.md#gh-dark-mode-only">
 <picture>
   <source media="(max-width: 620px), (min-width: 768px) and (max-width: 1023px)" srcset="./assets/profile-mobile-dark.svg" />
-  <img src="./assets/profile-dark.svg" alt="Nico Vibert. Making cloud-native networking approachable. 54 articles and reports, 31 merged open-source PRs, 2 O&apos;Reilly books, 3,000+ LinkedIn Learning learners, 3× Distinguished Speaker awards. The links and numbers are repeated as text below." width="100%" />
+  <img src="./assets/profile-dark.svg" alt="Nico Vibert. Making cloud-native networking approachable. 57 articles and reports, 31 merged open-source PRs, 18 hands-on labs, 2 O&apos;Reilly books, 3,000+ LinkedIn Learning learners, 3× Distinguished Speaker awards. The links and numbers are repeated as text below." width="100%" />
 </picture>
 </a>
 <!-- profile:dashboard:end -->
@@ -29,6 +29,13 @@ Hello, I'm Nico. I work at [Isovalent](https://isovalent.com) (part of Cisco), t
 
 [Everything I have published](./PUBLICATIONS.md) · [Awards, talks and credentials](./ACHIEVEMENTS.md)
 
+**Elsewhere**
+
+- [HN851: Inside the Certified Kubernetes Network Engineer (CKNE) Program](https://packetpushers.net/podcasts/heavy-networking/hn851-inside-the-certified-kubernetes-network-engineer-ckne-program/) · Packet Pushers, Nov 2026 (podcast)
+- [The Futuriom Q&A: Inside the Benefits of Isovalent with Nico Vibert](https://www.futuriom.com/articles/news/the-futuriom-q-a-inside-the-benefits-of-isovalent-with-nico-vibert/2026/04) · Futuriom, Apr 2026 (interview)
+- [Networking’s Open Source Era Is Just Getting Started](https://dzone.com/articles/open-source-networking-era) · DZone, Sep 2025 (article)
+- [From TicketOps to GitOps: What programmability means for network operations](https://www.itopstimes.com/itsm/from-ticketops-to-gitops-what-programmability-means-for-network-operations/) · ITOps Times, Jul 2025 (article)
+
 **Coming up**
 
 - 15 Dec 2026 · [Get CKNE-ready with the Isovalent CKNE Mock Exams](https://isovalent.com/events/2026-ckne-workshops/)
@@ -41,20 +48,30 @@ Hello, I'm Nico. I work at [Isovalent](https://isovalent.com) (part of Cisco), t
 
 **By the numbers**
 
-- 54 articles and reports (since 2022)
-- 31 merged open-source PRs (across 11 repositories)
-- 2 O'Reilly books (one in Early Release)
+- 57 articles and reports (since 2022)
+- 31 merged open-source PRs (in 11 repos)
+- 18 hands-on labs (free to try)
+- 2 O'Reilly books (1 in Early Release)
 - 3,000+ LinkedIn Learning learners (course rated 4.8+)
 - 3× Distinguished Speaker awards (at Cisco Live)
 
 **Publishing per year**
 
-2022: 7 · 2023: 14 · 2024: 13 · 2025: 13 · 2026: 9
+2022: 7 · 2023: 14 · 2024: 14 · 2025: 15 · 2026: 9
 
 **Open source**
 
 31 merged pull requests in 11 public repositories, most of them in cilium/cilium (14), kubernetes-sigs/gateway-api (5), lizrice/learning-ebpf (2), MicrosoftDocs/azure-docs (2), SystemsApproach/tcpcc (2).
 491 GitHub contributions in the past year.
+
+**Elsewhere**
+
+- Nov 2026 · [HN851: Inside the Certified Kubernetes Network Engineer (CKNE) Program](https://packetpushers.net/podcasts/heavy-networking/hn851-inside-the-certified-kubernetes-network-engineer-ckne-program/) · Packet Pushers · podcast
+- Apr 2026 · [The Futuriom Q&A: Inside the Benefits of Isovalent with Nico Vibert](https://www.futuriom.com/articles/news/the-futuriom-q-a-inside-the-benefits-of-isovalent-with-nico-vibert/2026/04) · Futuriom · interview
+- Sep 2025 · [Networking’s Open Source Era Is Just Getting Started](https://dzone.com/articles/open-source-networking-era) · DZone · article
+- Jul 2025 · [From TicketOps to GitOps: What programmability means for network operations](https://www.itopstimes.com/itsm/from-ticketops-to-gitops-what-programmability-means-for-network-operations/) · ITOps Times · article
+- Oct 2024 · [Cloud Native Networking as Kubernetes Starts Its Second Decade](https://thenewstack.io/cloud-native-networking-as-kubernetes-starts-its-second-decade/) · The New Stack · article
+- Oct 2024 · [Interview with Cilium Certified Associate Certification (CCA) creator](https://www.cncf.io/blog/2024/10/15/interview-with-cilium-certified-associate-certification-cca-creator/) · CNCF · interview
 
 **On stage**
 
@@ -63,10 +80,9 @@ Hello, I'm Nico. I work at [Isovalent](https://isovalent.com) (part of Cisco), t
 - 25 Nov 2026 · [Life of a Packet in Kubernetes: A Network Engineer’s Guide](https://isovalent.com/events/2026-11-life-of-a-packet/) · Isovalent webinar
 - 29 Oct 2026 · ONUG AI Networking Summit, New York · Panelist: Agentic Overlays and A2A Fabrics
 - 15 Oct 2026 · [MCP on Kubernetes: Connect, Observe, and Secure Your AI Tool Servers with Isovalent](https://isovalent.com/events/mcp-kubernetes-workshop/) · Isovalent webinar
-- 29 Sep 2026 · [Micro Network Observability with eBPF and Splunk](https://isovalent.com/events/2026-07-09-micro-network-observability-webinar/) · Isovalent webinar
 - 31 May to 4 Jun 2026 · Cisco Live Las Vegas · Five sessions: Life of a Packet, Kubernetes in CML, DevNet and two hands-on labs · 2 Distinguished Speaker awards
 - 23–26 Mar 2026 · KubeCon Europe, Amsterdam · Book signing for Cilium: Up and Running
-- 9–13 Feb 2026 · Cisco Live Amsterdam · Life of a Packet in Kubernetes
+- 9–13 Feb 2026 · Cisco Live Amsterdam · Three sessions: Life of a Packet, cloud platform automation and agentic AI with infrastructure-as-code
 
 **Credentials**
 

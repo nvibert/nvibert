@@ -1,0 +1,61 @@
+# Who the profile is about, and how the dashboard is laid out.
+# Edit freely: `npm run render` rebuilds everything from this file and the data/ folder.
+
+login: nvibert
+name: Nico Vibert
+tagline: Making cloud-native networking approachable.
+role: Principal Technical Marketing Engineer
+company: Isovalent, part of Cisco
+location: UK
+
+# Where to find content written under my name on Isovalent's site.
+isovalent:
+  author: Nico Vibert
+  slug: nico-vibert
+
+links:
+  - { label: Blog, url: "https://nicovibert.com" }
+  - { label: LinkedIn, url: "https://www.linkedin.com/in/nicolasvibert/" }
+  - { label: Isovalent author page, url: "https://isovalent.com/authors/nico-vibert/" }
+  - { label: Isovalent labs, url: "https://isovalent.com/labs/" }
+
+# Chips under the name. `icon` is optional (see scripts/lib/icons.mjs for what is bundled).
+topics:
+  - { label: Cilium, icon: cilium }
+  - { label: eBPF }
+  - { label: Kubernetes, icon: kubernetes }
+  - { label: Gateway API }
+  - { label: Tetragon }
+  - { label: MCP, icon: mcp }
+
+# The row of headline numbers. A tile either shows a fixed `value`, or one computed from
+# live data with `source`. Text in {braces} is filled in from the data.
+#   source: articles            -> blog posts, briefs and reports found on isovalent.com
+#   source: mergedPullRequests  -> merged PRs in other people's public repositories
+tiles:
+  - source: articles
+    label: articles and reports
+    note: "since {since}"
+    icon: pen-line
+  - source: mergedPullRequests
+    label: merged open-source PRs
+    note: "across {repos} repositories"
+    icon: git-merge
+  - value: "2"
+    label: O'Reilly books
+    note: "one in Early Release"
+    icon: book-open
+  - value: "3,000+"
+    label: LinkedIn Learning learners
+    note: "course rated 4.8+"
+    icon: graduation-cap
+  - value: "3×"
+    label: Distinguished Speaker awards
+    note: "at Cisco Live"
+    icon: award
+
+# "On stage" shows every upcoming event, the conferences and panels from the last
+# `monthsBack` months, and the latest `webinars` webinars found on isovalent.com.
+timeline:
+  webinars: 3
+  monthsBack: 14

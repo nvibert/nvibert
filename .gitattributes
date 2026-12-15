@@ -1,0 +1,6 @@
+# Hide generated files from pull request diffs and language statistics.
+assets/*.svg linguist-generated=true
+data/snapshot.json linguist-generated=true
+data/isovalent.json linguist-generated=true
+PUBLICATIONS.md linguist-generated=true
+ACHIEVEMENTS.md linguist-generated=true

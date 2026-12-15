@@ -1,0 +1,66 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - data/highlights.yml
+      - config/**
+      - scripts/**
+      - assets/fonts/**
+      - README.md
+      - package*.json
+      - .github/workflows/update-profile.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    # Only ever publishes from main, even when started by hand from another branch.
+    if: github.repository == 'nvibert/nvibert' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Unit tests run on fixtures, so a change on isovalent.com can't stop the refresh from repairing itself.
+      - name: Test the generator
+        run: npm test
+
+      # Fetches fresh data, then rebuilds the SVGs, README and pages. The SVGs are validated
+      # before anything is written, so a broken picture never reaches the repository.
+      - name: Refresh the data and rebuild the profile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run update
+
+      # The crawl cache is only committed together with a real change, so unrelated edits elsewhere
+      # on isovalent.com don't create a commit on their own.
+      - name: Commit anything that changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md PUBLICATIONS.md ACHIEVEMENTS.md assets/*.svg data/snapshot.json data/isovalent.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed, nothing to commit."
+            exit 0
+          fi
+          git add data/isovalent-cache.json
+          git commit -m "chore: refresh profile"
+          git push || (git pull --rebase origin main && git push)

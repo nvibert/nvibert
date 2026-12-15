@@ -1,0 +1,26 @@
+{
+  "name": "nvibert-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generates the GitHub profile dashboard for nvibert from public data.",
+  "scripts": {
+    "update": "node scripts/update.mjs",
+    "render": "node scripts/render.mjs",
+    "icons": "node scripts/tools/build-icons.mjs",
+    "test": "node --test",
+    "verify": "npm test && npm run render"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.12",
+    "opentype.js": "^2.0.2",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.92.0",
+    "simple-icons": "^16.41.0"
+  }
+}

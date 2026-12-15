@@ -1,0 +1,634 @@
+{
+  "items": [
+    {
+      "url": "https://isovalent.com/briefs/an-introduction-to-shirudo/",
+      "type": "brief",
+      "title": "An Introduction to Shirudo",
+      "date": "2026-12-14",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/isovalent-networking-for-kubernetes-120/",
+      "type": "blog",
+      "title": "Isovalent Networking for Kubernetes 1.20",
+      "date": "2026-12-08",
+      "authors": [
+        "Christian Hernandez",
+        "Dean Lewis",
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/cilium-course/",
+      "type": "blog",
+      "title": "Cilium Essential Training: Hands-On Kubernetes Networking with eBPF",
+      "date": "2026-11-02",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/cilium-1-20/",
+      "type": "blog",
+      "title": "Cilium 1.20: Gateway API ExternalAuth, TCPRoute/UDPRoute, ENI IPAM for IPv6, and more!",
+      "date": "2026-07-30",
+      "authors": [
+        "Nico Vibert",
+        "Donia Chaiehloudj"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/state-of-kubernetes-networking-2026/",
+      "type": "blog",
+      "title": "Help Us Map The State of Kubernetes Networking in 2026",
+      "date": "2026-07-08",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/cilium-neocloud-sovereign/",
+      "type": "blog",
+      "title": "From Hyperscalers to Neoclouds: Why Cloud Providers Are Standardizing on Cilium",
+      "date": "2026-03-03",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/books/cilium-up-and-running/",
+      "type": "book",
+      "title": "Cilium: Up and Running",
+      "date": "2026-02-18",
+      "authors": [
+        "Nico Vibert",
+        "Filip Nikolic",
+        "James Laverack"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/cilium-up-and-running/",
+      "type": "blog",
+      "title": "Cilium: Up and Running",
+      "date": "2026-02-13",
+      "authors": [
+        "Nico Vibert",
+        "Filip Nikolic",
+        "James Laverack"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/networking-and-ebpf-predictions-for-2026/",
+      "type": "blog",
+      "title": "Networking and eBPF Predictions for 2026 and Beyond",
+      "date": "2026-01-22",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/briefs/the-network-segmentation-spectrum/",
+      "type": "brief",
+      "title": "The Network Segmentation Spectrum",
+      "date": "2025-11-26",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/kubecon-north-america-2025-wrap-up/",
+      "type": "blog",
+      "title": "KubeCon North America 2025 Wrap-Up: VM on Kubernetes, Cilium Ingress, Tetragon Tipping Point and Beluga Whales",
+      "date": "2025-11-19",
+      "authors": [
+        "Dan Finneran",
+        "Nico Vibert",
+        "Donia Chaiehloudj"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/reports/state-of-kubernetes-networking-2025-report/",
+      "type": "report",
+      "title": "State of Kubernetes Networking 2025 Report",
+      "date": "2025-11-10",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/state-of-kubernetes-networking-report-2025/",
+      "type": "blog",
+      "title": "State of Kubernetes Networking Report 2025",
+      "date": "2025-11-10",
+      "authors": [
+        "Nico Vibert",
+        "Roland Wolters"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/network-segmentation-spectrum/",
+      "type": "blog",
+      "title": "The Network Segmentation Spectrum",
+      "date": "2025-09-30",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/cilium-1-18/",
+      "type": "blog",
+      "title": "Cilium 1.18 - Expanded IPv6 Support, Encrypted Overlay, Ingress Bandwidth Controls, Policy Performance Improvements, and More!",
+      "date": "2025-08-06",
+      "authors": [
+        "Nico Vibert",
+        "Dean Lewis",
+        "Dan Finneran"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/state-of-kubernetes-networking/",
+      "type": "blog",
+      "title": "Help Us Map The State of Kubernetes Networking",
+      "date": "2025-07-15",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/cisco-live-2025-san-diego-the-isovalent-recap/",
+      "type": "blog",
+      "title": "Cisco Live 2025 San Diego - The Isovalent Recap",
+      "date": "2025-06-16",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/isovalent-networking-kubernetes-1-17/",
+      "type": "blog",
+      "title": "What’s New in Networking for Kubernetes in the Isovalent Platform 1.17",
+      "date": "2025-05-29",
+      "authors": [
+        "Dean Lewis",
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/isovalent-cisco-aci-better-together/",
+      "type": "blog",
+      "title": "Isovalent and Cisco ACI: Better Together",
+      "date": "2025-05-06",
+      "authors": [
+        "Nico Vibert",
+        "Garry Richardson"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/kubecon-europe-2025-wrap-up/",
+      "type": "blog",
+      "title": "KubeCon Europe 2025 Wrap-Up",
+      "date": "2025-04-08",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/networking-and-ebpf-predictions-for-2025/",
+      "type": "blog",
+      "title": "Networking and eBPF Predictions for 2025 and Beyond",
+      "date": "2025-01-27",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/overcoming-kubernetes-ip-address-exhaustion-with-cilium/",
+      "type": "blog",
+      "title": "Overcoming Kubernetes IP Address Exhaustion with Cilium",
+      "date": "2025-01-08",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/bfd-a-networking-beacon-for-kubernetes/",
+      "type": "blog",
+      "title": "BFD: A Networking Beacon for Highly Available Kubernetes Clusters",
+      "date": "2024-11-04",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/cilium-1-16/",
+      "type": "blog",
+      "title": "Cilium 1.16 - High-Performance Networking With Netkit, Gateway API Gamma Support, BGPV2 and More!",
+      "date": "2024-07-25",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/cilium-netkit-a-new-container-networking-paradigm-for-the-ai-era/",
+      "type": "blog",
+      "title": "Cilium netkit: The Final Frontier in Container Networking Performance",
+      "date": "2024-07-09",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/cilium-the-network-and-security-platform-for-the-cloud-native-ai-era/",
+      "type": "blog",
+      "title": "Networks Are Under AI Pressure: Can Cilium Provide Relief?",
+      "date": "2024-05-21",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/cilium-lab-champion/",
+      "type": "blog",
+      "title": "Introducing the Isovalent Lab Champion Program",
+      "date": "2024-05-16",
+      "authors": [
+        "Raphaël Pinson",
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/isovalent-enterprise-for-cilium-1-15/",
+      "type": "blog",
+      "title": "Isovalent Enterprise for Cilium 1.15: eBPF-based IP Multicast, BGP support for Egress Gateway, Network Policy Change Tracker, and more!",
+      "date": "2024-05-08",
+      "authors": [
+        "Nico Vibert",
+        "Dean Lewis",
+        "Raphaël Pinson"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/introducing-the-new-kubernetes-networking-and-cilium-for-the-network-engineer-ebook/",
+      "type": "blog",
+      "title": "Introducing The New \"Kubernetes Networking and Cilium for the Network Engineer\" eBook!",
+      "date": "2024-04-24",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/books/kubernetes-networking-and-cilium/",
+      "type": "book",
+      "title": "Kubernetes Networking and Cilium",
+      "date": "2024-04-23",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/books/kubernetes-networking-and-cilium-zh/",
+      "type": "book",
+      "title": "Kubernetes 网络和 Cilium",
+      "date": "2024-04-23",
+      "authors": [
+        "Liyi Huang",
+        "Nico Vibert"
+      ],
+      "translation": true
+    },
+    {
+      "url": "https://isovalent.com/blog/post/kubecon-europe-2024-wrap-up/",
+      "type": "blog",
+      "title": "KubeCon Europe 2024 Wrap-Up",
+      "date": "2024-03-27",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/briefs/connecting-your-kubernetes-island-to-your-network-with-cilium-bgp/",
+      "type": "brief",
+      "title": "Connecting Kubernetes clusters to your network with Cilium BGP",
+      "date": "2024-03-08",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/migrating-from-metallb-to-cilium/",
+      "type": "blog",
+      "title": "Migrating from MetalLB to Cilium",
+      "date": "2024-02-12",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/alter-http-traffic-with-cilium-gateway-api/",
+      "type": "blog",
+      "title": "Tutorial: Redirect, Rewrite, and Mirror HTTP with Cilium Gateway API",
+      "date": "2024-01-26",
+      "authors": [
+        "Nico Vibert",
+        "Amit Gupta"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/networking-and-ebpf-predictions-for-2024/",
+      "type": "blog",
+      "title": "Networking and eBPF Predictions for 2024 and Beyond",
+      "date": "2024-01-10",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/a-season-of-cilium-one-surprise-per-day/",
+      "type": "blog",
+      "title": "A Season Of Cilium: One Surprise Every Day",
+      "date": "2023-11-29",
+      "authors": [
+        "Raphaël Pinson",
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/kubecon-north-america-2023-wrap-up/",
+      "type": "blog",
+      "title": "KubeCon North America 2023 Wrap-Up",
+      "date": "2023-11-16",
+      "authors": [
+        "Duffie Cooley",
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/cilium-certified-associate-cca/",
+      "type": "blog",
+      "title": "All About The New CNCF Cilium Certified Associate (CCA) Certification!",
+      "date": "2023-11-06",
+      "authors": [
+        "Liz Rice",
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/isovalent-enterprise-for-cilium-1-14-multi-network/",
+      "type": "blog",
+      "title": "Isovalent Enterprise for Cilium 1.14: introducing Cilium Multi-Network",
+      "date": "2023-10-23",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/cilium-learning-path/",
+      "type": "blog",
+      "title": "Learn Cilium the Easy Way with the Cilium Learning Paths",
+      "date": "2023-09-25",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/tutorial-migrating-to-cilium-part-1/",
+      "type": "blog",
+      "title": "Tutorial: How to Migrate to Cilium",
+      "date": "2023-06-22",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/hubble-series-re-introducing-hubble/",
+      "type": "blog",
+      "title": "Cilium Hubble Series (Part 1): Re-introducing Hubble",
+      "date": "2023-06-05",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/isovalent-enterprise-1-13/",
+      "type": "blog",
+      "title": "Isovalent Enterprise for Cilium 1.13: SRv6 L3VPN, Overlapping CIDR Support, FromFQDN in Network Policy, Grafana plugin and more!",
+      "date": "2023-05-10",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/tutorial-cross-namespace-routing-with-cilium-gateway-api/",
+      "type": "blog",
+      "title": "Tutorial: Cross-Namespace Routing with Cilium Gateway API",
+      "date": "2023-05-05",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/kubecon-europe-2023-wrap-up/",
+      "type": "blog",
+      "title": "KubeCon Europe 2023 Wrap-Up",
+      "date": "2023-04-26",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/cilium-gateway-api/",
+      "type": "blog",
+      "title": "A Deep Dive into Cilium Gateway API: The Future of Ingress Traffic Routing",
+      "date": "2023-03-15",
+      "authors": [
+        "Nico Vibert",
+        "Sachin Jha"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/tutorial-getting-started-with-the-cilium-gateway-api/",
+      "type": "blog",
+      "title": "Tutorial: Getting Started with the Cilium Gateway API",
+      "date": "2023-03-15",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/big-tcp-on-cilium/",
+      "type": "blog",
+      "title": "BIG Performances with BIG TCP on Cilium",
+      "date": "2023-02-15",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/tutorial-tips-and-tricks-to-install-cilium/",
+      "type": "blog",
+      "title": "Tutorial: Tips and Tricks to install Cilium",
+      "date": "2023-01-16",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/how-the-hive-came-to-bee-a-story-of-ebpf-and-cilium-so-far/",
+      "type": "blog",
+      "title": "\"How the Hive Came To Bee\" - a story of eBPF and Cilium so far",
+      "date": "2022-12-13",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/tutorial-transparent-encryption-with-ipsec-and-wireguard/",
+      "type": "blog",
+      "title": "Tutorial: Transparent Encryption with IPsec and WireGuard",
+      "date": "2022-11-22",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/tutorial-azure-cni-powered-by-cilium/",
+      "type": "blog",
+      "title": "Tutorial : Azure CNI Powered by Cilium",
+      "date": "2022-11-14",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/accelerate-network-performance-with-cilium-bbr/",
+      "type": "blog",
+      "title": "Accelerate network performance with Cilium BBR",
+      "date": "2022-10-13",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/tutorial-run-and-observe-ipv6-on-kubernetes-with-cilium/",
+      "type": "blog",
+      "title": "Tutorial: Run and Observe IPv6 on Kubernetes with Cilium and Hubble",
+      "date": "2022-10-06",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/addressing-bandwidth-exhaustion-with-cilium-bandwidth-manager/",
+      "type": "blog",
+      "title": "Addressing Bandwidth Exhaustion with Cilium Bandwidth Manager",
+      "date": "2022-08-30",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    },
+    {
+      "url": "https://isovalent.com/blog/post/kubecon-europe-2022-wrap-up/",
+      "type": "blog",
+      "title": "KubeCon Europe 2022 Wrap-Up",
+      "date": "2022-06-16",
+      "authors": [
+        "Nico Vibert"
+      ],
+      "translation": false
+    }
+  ],
+  "events": [
+    {
+      "url": "https://isovalent.com/events/2026-ckne-workshops/",
+      "title": "Get CKNE-ready with the Isovalent CKNE Mock Exams",
+      "date": "2026-12-15"
+    },
+    {
+      "url": "https://isovalent.com/events/2026-11-life-of-a-packet/",
+      "title": "Life of a Packet in Kubernetes: A Network Engineer’s Guide",
+      "date": "2026-11-25"
+    },
+    {
+      "url": "https://isovalent.com/events/mcp-kubernetes-workshop/",
+      "title": "MCP on Kubernetes: Connect, Observe, and Secure Your AI Tool Servers with Isovalent",
+      "date": "2026-10-15"
+    },
+    {
+      "url": "https://isovalent.com/events/2026-07-09-micro-network-observability-webinar/",
+      "title": "Micro Network Observability with eBPF and Splunk",
+      "date": "2026-09-29"
+    },
+    {
+      "url": "https://isovalent.com/events/2026-summer-school-session1/",
+      "title": "Security Summer School: Session 1",
+      "date": "2026-07-21"
+    },
+    {
+      "url": "https://isovalent.com/events/2026-04-09-up-and-running-bookcircle/",
+      "title": "Cilium Up & Running: Live Book Circle with the Authors",
+      "date": "2026-04-09"
+    },
+    {
+      "url": "https://isovalent.com/events/2025-09-16-cluster-declutter-webinar/",
+      "title": "Stop Hoarding Networking Tools: Declutter Your Cluster with the Isovalent Platform",
+      "date": "2025-09-16"
+    }
+  ]
+}

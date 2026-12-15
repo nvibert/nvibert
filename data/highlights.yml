@@ -1,0 +1,108 @@
+# Things the sites I publish on can't tell the generator: books, courses, labs, conference
+# talks, awards and credentials. Add a line here, push, and the profile rebuilds itself.
+#
+# Public facts only. Webinars, blog posts, briefs and reports are discovered automatically
+# from isovalent.com, and GitHub numbers come straight from the GitHub API.
+#
+# House style: British spelling, no em dashes.
+
+# The six cards under "Selected work". kind: book | course | lab | paper | report
+featured:
+  - kind: book
+    title: "Cilium: Up and Running"
+    meta: "O'Reilly, 2026. Co-author"
+    url: https://isovalent.com/books/cilium-up-and-running/
+  - kind: book
+    title: CKNE Study Guide
+    meta: "O'Reilly Early Release. Lead author"
+    url: https://www.oreilly.com/library/view/certified-kubernetes-networking/0642572383350/
+  - kind: course
+    title: "Cilium Essential Training"
+    meta: "LinkedIn Learning, 2026. 3,000+ learners"
+    url: https://www.linkedin.com/learning/cilium-essential-training-hands-on-kubernetes-networking-with-ebpf-57337523
+  - kind: course
+    title: "eBPF Essentials: Build and Run Your First eBPF Program"
+    meta: "LinkedIn Learning, 2026"
+    url: https://www.linkedin.com/learning/ebpf-essentials-build-and-run-your-first-ebpf-program
+  - kind: lab
+    title: Connecting and Securing MCP Servers on Kubernetes
+    meta: "Free hands-on lab, 2026"
+    url: https://isovalent.com/labs/cilium-mcp/
+  - kind: paper
+    title: An Introduction to Shirudo
+    meta: "Isovalent white paper, Dec 2026"
+    url: https://isovalent.com/briefs/an-introduction-to-shirudo/
+
+# Conferences, panels and similar. Dates are ISO (YYYY-MM-DD); `endDate` is optional.
+# Anything dated after today shows up as "Next up" and moves to the past on its own.
+# `badge` adds a short highlight on the timeline row.
+events:
+  - date: 2027-02-08
+    endDate: 2027-02-12
+    title: Cisco Live London
+    detail: "Three sessions: IPv6 on Kubernetes, Life of a Packet v2.0 and The Other AI Network"
+    url: https://www.ciscolive.com/emea.html
+  - date: 2026-10-29
+    title: ONUG AI Networking Summit, New York
+    detail: "Panelist: Agentic Overlays and A2A Fabrics"
+  - date: 2026-05-31
+    endDate: 2026-06-04
+    title: Cisco Live Las Vegas
+    detail: "Five sessions: Life of a Packet, Kubernetes in CML, DevNet and two hands-on labs"
+    badge: 2 Distinguished Speaker awards
+  - date: 2026-03-23
+    endDate: 2026-03-26
+    title: KubeCon Europe, Amsterdam
+    detail: "Book signing for Cilium: Up and Running"
+  - date: 2026-02-09
+    endDate: 2026-02-13
+    title: Cisco Live Amsterdam
+    detail: "Life of a Packet in Kubernetes"
+
+# Awards and recognition, for the achievements page.
+awards:
+  - date: 2026-06-24
+    title: Cisco Live Distinguished Speaker
+    detail: "DevNet session: Kubernetes Networking for the NetDevOps Engineer"
+  - date: 2026-06-19
+    title: Cisco Live Distinguished Speaker
+    detail: "BRKCLD-2019: Kubernetes in CML, with Colin Lacy"
+
+# Labs I built. They live on Isovalent's site, so they can't be discovered automatically.
+labs:
+  - title: Connecting and Securing MCP Servers on Kubernetes
+    detail: "Run MCP servers on Kubernetes, then connect, observe and secure them with Cilium, Hubble and Tetragon"
+    url: https://isovalent.com/labs/cilium-mcp/
+  - title: Securing OpenClaw with Tetragon
+    detail: "When your AI assistant goes rogue, eBPF saves the day"
+    url: https://isovalent.com/labs/tetragon-openclaw/
+  - title: Gateway API External Auth
+    detail: "External authentication on Cilium Gateway API with oauth2-proxy, Authelia and Keycloak"
+    url: https://isovalent.com/labs/cilium-gateway-api-external-auth/
+
+courses:
+  - title: "Cilium Essential Training: Hands-On Kubernetes Networking with eBPF"
+    detail: "LinkedIn Learning, 2026. 3,000+ learners, rated 4.8+"
+    url: https://www.linkedin.com/learning/cilium-essential-training-hands-on-kubernetes-networking-with-ebpf-57337523
+  - title: "eBPF Essentials: Build and Run Your First eBPF Program"
+    detail: "LinkedIn Learning, 2026"
+    url: https://www.linkedin.com/learning/ebpf-essentials-build-and-run-your-first-ebpf-program
+
+books:
+  - title: "Certified Kubernetes Networking Engineer (CKNE) Study Guide"
+    detail: "O'Reilly Early Release. With Dean Lewis and Raphaël Pinson"
+    url: https://www.oreilly.com/library/view/certified-kubernetes-networking/0642572383350/
+
+podcasts:
+  - date: 2026-11-13
+    title: "Heavy Networking 851: Inside the Certified Kubernetes Network Engineer (CKNE) Program"
+    detail: "Packet Pushers"
+    url: https://packetpushers.net/podcasts/heavy-networking/hn851-inside-the-certified-kubernetes-network-engineer-ckne-program/
+
+# Chips at the foot of the dashboard.
+credentials:
+  - { label: "CCIE #22990", icon: shield-check }
+  - { label: "15+ networking certifications", icon: badge-check }
+  - { label: "Lead SME, Cilium Certified Associate", icon: badge-check }
+  - { label: "CKNE exam contributor", icon: badge-check }
+  - { label: "Linux Foundation MCPA, beta cohort", icon: badge-check }

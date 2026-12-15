@@ -62,7 +62,7 @@ Hello, I'm Nico. I work at [Isovalent](https://isovalent.com) (part of Cisco), t
 **Open source**
 
 31 merged pull requests in 11 public repositories, most of them in cilium/cilium (14), kubernetes-sigs/gateway-api (5), lizrice/learning-ebpf (2), MicrosoftDocs/azure-docs (2), SystemsApproach/tcpcc (2).
-491 GitHub contributions in the past year.
+492 GitHub contributions in the past year.
 
 **Elsewhere**
 

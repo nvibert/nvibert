@@ -1,6 +1,6 @@
 # Publications
 
-Everything I have written, published or built, kept up to date by a [workflow](./.github/workflows/update-profile.yml). Last data refresh: 15 Dec 2026.
+Everything I have written, published or built, kept up to date by a [workflow](./.github/workflows/update-profile.yml). Last data refresh: 16 Dec 2026.
 
 Blog posts, briefs, reports, books and recent webinars are discovered automatically from [my Isovalent author page](https://isovalent.com/authors/nico-vibert/), and the Cilium Weekly episodes from [that series' own repository](https://github.com/nvibert/cilium-weekly). Courses, labs, other videos, articles and interviews on other sites come from [data/highlights.yml](./data/highlights.yml).
 
@@ -133,7 +133,7 @@ Blog posts, briefs, reports, books and recent webinars are discovered automatica
 
 ## Webinars and workshops
 
-- 15 Dec 2026 · [Get CKNE-ready with the Isovalent CKNE Mock Exams](https://isovalent.com/events/2026-ckne-workshops/)
+- 9 Dec 2026 · [Get CKNE-ready with the Isovalent CKNE Mock Exams](https://isovalent.com/events/2026-ckne-workshops/)
 - 25 Nov 2026 · [Life of a Packet in Kubernetes: A Network Engineer’s Guide](https://isovalent.com/events/2026-11-life-of-a-packet/)
 - 15 Oct 2026 · [MCP on Kubernetes: Connect, Observe, and Secure Your AI Tool Servers with Isovalent](https://isovalent.com/events/mcp-kubernetes-workshop/)
 - 29 Sep 2026 · [Micro Network Observability with eBPF and Splunk](https://isovalent.com/events/2026-07-09-micro-network-observability-webinar/)

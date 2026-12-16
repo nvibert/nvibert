@@ -38,7 +38,6 @@ Hello, I'm Nico. I work at [Isovalent](https://isovalent.com) (part of Cisco), t
 
 **Coming up**
 
-- 15 Dec 2026 · [Get CKNE-ready with the Isovalent CKNE Mock Exams](https://isovalent.com/events/2026-ckne-workshops/)
 - 8–12 Feb 2027 · [Cisco Live London](https://www.ciscolive.com/emea.html) · Three sessions: IPv6 on Kubernetes, Life of a Packet v2.0 and The Other AI Network
 <!-- profile:latest:end -->
 
@@ -62,7 +61,7 @@ Hello, I'm Nico. I work at [Isovalent](https://isovalent.com) (part of Cisco), t
 **Open source**
 
 31 merged pull requests in 11 public repositories, most of them in cilium/cilium (14), kubernetes-sigs/gateway-api (5), lizrice/learning-ebpf (2), MicrosoftDocs/azure-docs (2), SystemsApproach/tcpcc (2).
-493 GitHub contributions in the past year.
+490 GitHub contributions in the past year.
 
 **Videos**
 
@@ -80,10 +79,9 @@ Hello, I'm Nico. I work at [Isovalent](https://isovalent.com) (part of Cisco), t
 **On stage**
 
 - 8–12 Feb 2027 · [Cisco Live London](https://www.ciscolive.com/emea.html) · Three sessions: IPv6 on Kubernetes, Life of a Packet v2.0 and The Other AI Network
-- 15 Dec 2026 · [Get CKNE-ready with the Isovalent CKNE Mock Exams](https://isovalent.com/events/2026-ckne-workshops/) · Isovalent webinar
+- 9 Dec 2026 · [Get CKNE-ready with the Isovalent CKNE Mock Exams](https://isovalent.com/events/2026-ckne-workshops/) · Isovalent webinar
 - 25 Nov 2026 · [Life of a Packet in Kubernetes: A Network Engineer’s Guide](https://isovalent.com/events/2026-11-life-of-a-packet/) · Isovalent webinar
 - 29 Oct 2026 · ONUG AI Networking Summit, New York · Panelist: Agentic Overlays and A2A Fabrics
-- 15 Oct 2026 · [MCP on Kubernetes: Connect, Observe, and Secure Your AI Tool Servers with Isovalent](https://isovalent.com/events/mcp-kubernetes-workshop/) · Isovalent webinar
 - 31 May to 4 Jun 2026 · Cisco Live Las Vegas · Five sessions: Life of a Packet, Kubernetes in CML, DevNet and two hands-on labs · 2 Distinguished Speaker awards
 - 23–26 Mar 2026 · KubeCon Europe, Amsterdam · Book signing for Cilium: Up and Running
 - 9–13 Feb 2026 · Cisco Live Amsterdam · Three sessions: Life of a Packet, cloud platform automation and agentic AI with infrastructure-as-code

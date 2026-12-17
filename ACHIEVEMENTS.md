@@ -1,6 +1,6 @@
 # Achievements
 
-A running record of the talks, awards and credentials behind the profile, kept up to date by a [workflow](./.github/workflows/update-profile.yml). Last data refresh: 16 Dec 2026.
+A running record of the talks, awards and credentials behind the profile, kept up to date by a [workflow](./.github/workflows/update-profile.yml). Last data refresh: 17 Dec 2026.
 
 Conferences, awards and credentials live in [data/highlights.yml](./data/highlights.yml). Numbers marked "live" come straight from GitHub and isovalent.com.
 

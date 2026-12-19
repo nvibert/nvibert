@@ -1,6 +1,6 @@
 # Publications
 
-Everything I have written, published or built, kept up to date by a [workflow](./.github/workflows/update-profile.yml). Last data refresh: 18 Dec 2026.
+Everything I have written, published or built, kept up to date by a [workflow](./.github/workflows/update-profile.yml). Last data refresh: 19 Dec 2026.
 
 Blog posts, briefs, reports, books and recent webinars are discovered automatically from [my Isovalent author page](https://isovalent.com/authors/nico-vibert/), and the Cilium Weekly episodes from [that series' own repository](https://github.com/nvibert/cilium-weekly). Courses, labs, other videos, articles and interviews on other sites come from [data/highlights.yml](./data/highlights.yml).
 

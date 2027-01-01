@@ -56,7 +56,7 @@ Hello, I'm Nico. I work at [Isovalent](https://isovalent.com) (part of Cisco), t
 
 **Publishing per year**
 
-2022: 7 · 2023: 14 · 2024: 14 · 2025: 15 · 2026: 9
+2022: 7 · 2023: 14 · 2024: 14 · 2025: 15 · 2026: 9 · 2027: 0
 
 **Open source**
 
